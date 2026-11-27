@@ -31,7 +31,7 @@ function programmeHLP() {
     ${docBac('ressources/documents/'+fichier+'.pdf','Programme de '+classe.toLowerCase()+' (PDF)')}</section>`).join('')}</div>`;
 }
 
-function reperesTerminale() {
+function reperesTerminale(voie) {
   const groupes = [
     [['Absolu','absolu'],['relatif','relatif']],
     [['Abstrait','abstrait'],['concret','concret']],
@@ -65,9 +65,9 @@ function reperesTerminale() {
     [['Universel','universel'],['général','general'],['particulier','particulier'],['singulier','singulier']],
     [['Vrai','vrai'],['probable','probable'],['certain','certain']]
   ];
-  return `<section class="carte"><h2>Repères du programme de terminale générale</h2>
+  return `<section class="carte"><h2>Repères du programme de ${voiesBac[voie].toLowerCase()}</h2>
     <p class="note-bac">Clique sur un mot pour ouvrir son entrée dans le lexique.</p>
-    ${groupes.map(groupe => `<p>${groupe.map(([texte,id]) => `<a href="#lexique/${id}">${texte}</a>`).join(' / ')}</p>`).join('')}</section>`;
+    <ul class="liste-reperes">${groupes.map(groupe => `<li>${groupe.map(([texte,id]) => `<a href="#lexique/${id}">${texte}</a>`).join(' / ')}</li>`).join('')}</ul></section>`;
 }
 
 function accueilBac(voie) {
@@ -77,14 +77,16 @@ function accueilBac(voie) {
   const programme = voie==='techno'
     ? '<a href="https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/16/1/spe238_annexe2_1159161.pdf" target="_blank" rel="noopener">Programme officiel de la voie technologique (en ligne)</a>'
     : docBac('ressources/documents/philosophie-generale.pdf','Programme officiel de la voie générale (PDF)',4);
-  return `${navigation}<section class="banque-entree"><h2>Sujets par notion</h2>
+  return `${navigation}<div class="programme-bac"><section class="carte banque-entree"><h2>Sujets par notion</h2>
     <p>Choisis une des ${notionsDe(voie).length} notions pour consulter les dissertations et les explications de texte qui lui sont associées.</p>
-    ${selectNotion(voie)}<p class="reference-bac">${programme}</p></section>${voie === 'generale' ? reperesTerminale() : ''}${accesRecueils()}<details class="recueils"><summary>Programme de terminale · planches du vault</summary>${ressourcesMethodes.programme}</details>`;
+    ${selectNotion(voie)}<p class="reference-bac">${programme}</p></section>${reperesTerminale(voie)}</div>${accesRecueils()}<details class="recueils"><summary>Programme de terminale · planches du vault</summary>${ressourcesMethodes.programme}</details>`;
 }
 
 function lignesTextes(liste) {
-  return liste.length ? `<ul class="liste-annales">${liste.map(t =>
-    `<li><div><b>${proteger(t.a)}</b> · ${t.annee}<p>${proteger(t.debut)}</p></div>${docBac(recueils.textes,'Texte p. '+t.page,t.page)}</li>`).join('')}</ul>`
+  return liste.length ? `<ul class="liste-annales grille-textes-bac">${liste.map(texte =>
+    `<li><strong>${proteger(texte.a)}</strong>
+      <p>${texte.oeuvre ? proteger(texte.oeuvre) : 'Annales du baccalauréat · Session ' + texte.annee}</p>
+      ${docBac(recueils.textes,'Texte p. '+texte.page,texte.page)}</li>`).join('')}</ul>`
     : '<p>Aucun texte indexé pour cette voie et cette notion.</p>';
 }
 
@@ -93,11 +95,11 @@ function sujetsNotion(voie,id) {
   const textes=textesBac.filter(t=>t.notions.includes(id));
   const membres=textes.filter(t=>t.voie===voie);
   const autres=textes.filter(t=>t.voie!==voie);
-  const autreVoie=voiesBac[voie==='techno'?'generale':'techno'];
+  const autreVoie=voie==='techno'?'generale':'techno';
   return `${retour('exercices/bac/'+voie,'Baccalauréat / '+voiesBac[voie])}
     <div class="entete-notion"><h1>${notionsBac[id]}</h1>${selectNotion(voie,id)}</div>
-    <details class="resultats textes-notion"><summary>Explications de texte · ${voiesBac[voie]} <small>${membres.length}</small></summary>${lignesTextes(membres)}</details>
-    <details class="resultats"><summary>Textes de l’autre voie · ${autreVoie} <small>${autres.length}</small></summary>${lignesTextes(autres)}</details>
+    <details class="resultats textes-notion"><summary>Explication de texte : ${voiesBac[voie].toLowerCase()} <small>${membres.length}</small></summary>${lignesTextes(membres)}</details>
+    <details class="resultats textes-notion"><summary>Explication de texte : ${voiesBac[autreVoie].toLowerCase()} <small>${autres.length}</small></summary>${lignesTextes(autres)}</details>
     <details class="resultats" open><summary>Dissertations <small>${ds.length}</small></summary>
       <p class="note-bac">1996-2025 · Banque commune aux deux voies. Le recueil indique les notions associées à chaque sujet, sans préciser sa série d’origine.</p>
       <ul class="liste-annales">${ds.map(([q,pg]) => `<li><span>${proteger(q)}</span>${docBac(recueils.dissert,'p. '+pg,pg)}</li>`).join('')}</ul></details>${accesRecueils()}`;

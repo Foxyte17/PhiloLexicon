@@ -303,20 +303,48 @@ function repertoire(type, id, lettre = '') {
   return `<h1>${titre}</h1>${abecedaire}<div class="repertoire ${lettre ? '' : 'repertoire-tout'}">${visibles.map(([k,t]) => `<a href="#${type}/${k}">${t}</a>`).join('')}</div>`;
 }
 
-function annales(segment) {
+function correctionConcours(niveau, annee, numero) {
+  const propositions = correctionsConcours[`${niveau}/${annee}/${numero}`];
+  const epreuve = rapportConcours(niveau, annee)?.epreuves[numero - 1];
+  const piste = epreuve?.piste || epreuve?.traitement?.[2];
+  return `<details class="correction-concours"><summary>Correction</summary>
+    ${propositions ? `<p>Propositions non officielles</p><ul>${propositions.map(([titre, url]) =>
+      `<li><a href="${url}" target="_blank" rel="noopener">${titre}</a></li>`).join('')}</ul>`
+      : piste ? `<p><strong>Piste de travail</strong></p><p>${piste}</p>` : '<p>Pas encore de corrigé pour ce sujet.</p>'}
+    ${epreuve ? `<a href="#${routeRapport(niveau, annee, numero)}">Indications du jury</a>` : ''}
+  </details>`;
+}
+
+function sujetsConcours(niveau, annee) {
+  if (annee === '2026') {
+    return rapports[niveau].epreuves.map((epreuve, index) => {
+      if (epreuve.phase !== 'Écrit' || !epreuve.sujet) return '';
+      return `<small>${epreuve.titre}</small><p class="sujet"><a href="#rapport/${niveau}/${index + 1}">${epreuve.sujet}</a></p>${correctionConcours(niveau, annee, index + 1)}`;
+    }).join('');
+  }
+
+  const segment = niveau === 'agregation' ? 'agregation' : 'capes';
+  const session = annalesConcours[segment].find(session => String(session.annee) === annee);
   const titres = segment === 'agregation'
     ? ['Composition sans programme', 'Composition sur programme', 'Histoire de la philosophie']
     : ['Composition', 'Explication de texte appliquée'];
-  return `<section class="methode-contenu" aria-labelledby="titre-annales">
-    <h2 id="titre-annales">Annales des écrits</h2>
-    ${annalesConcours[segment].map(({annee, source, epreuves}) =>
-      `<details class="methodologie"><summary>Session ${annee}</summary>
-      <div class="carte methode-contenu">
-        ${epreuves.map(([sujet, page], index) =>
-          `<small>${titres[index]}</small><p class="sujet"><a href="ressources/annales/${segment}/${annee}/epreuve-${index + 1}.pdf#page=${page}" target="_blank" rel="noopener">${sujet}</a></p>`).join('')}
-        <a class="secondaire" href="${source}" target="_blank" rel="noopener">Session ${annee} sur Devenir enseignant</a>
-      </div></details>`).join('')}
-    </section>`;
+  return session.epreuves.map(([sujet, page], index) =>
+    `<small>${titres[index]}</small><p class="sujet"><a href="ressources/annales/${segment}/${annee}/epreuve-${index + 1}.pdf#page=${page}" target="_blank" rel="noopener">${sujet}</a></p>${correctionConcours(niveau, annee, index + 1)}`).join('')
+    + `<a class="secondaire" href="${session.source}" target="_blank" rel="noopener">Session ${annee} sur Devenir enseignant</a>`;
+}
+
+function contenuCarteRapport(niveau, annee) {
+  const rapport = rapportConcours(niveau, annee);
+  const titre = niveau === 'agregation' ? 'Agrégation externe de philosophie'
+    : 'CAPES externe de philosophie' + (annee === '2026' ? ' · Bac +' + niveau : '');
+  return `<p>${titre}<br>${rapport.pages} pages</p>
+    <a class="action" href="#${routeRapport(niveau, annee)}">Lire la fiche synthétique</a>
+    ${lienPDF(niveau, 1, 'Ouvrir le PDF original', 'secondaire', annee)}`;
+}
+
+function liensAttendus(niveau, annee) {
+  return rapportConcours(niveau, annee).epreuves.map((epreuve, index) =>
+    retour(routeRapport(niveau, annee, index + 1), epreuve.titre)).join('');
 }
 
 function exercices(segment, niveau) {
@@ -332,35 +360,40 @@ function exercices(segment, niveau) {
     corps = accueilBac(niveau);
   } else {
     const agreg = segment === 'agregation';
-    const rapport = rapports[niveau];
-    const sujets = rapport.epreuves.filter(epreuve => epreuve.afficherSujet);
+    const annees = agreg || niveau === '5' ? [2026, ...annalesConcours[segment].map(session => session.annee)] : [2026];
     const voies = agreg ? '' : `<div class="voies" aria-label="Voie du CAPES externe">${['5','3'].map(n =>
       choix('Bac +' + n, niveau === n, 'exercices/capes/' + n)).join('')}</div>`;
-    corps = `${voies}<div class="cartes"><section class="carte selection"><small>SESSION 2026</small><h2>Rapport du jury</h2>
-        <p>${agreg ? 'Agrégation externe de philosophie' : 'CAPES externe de philosophie · Bac +' + niveau}<br>${rapport.pages} pages</p>
-        <a class="action" href="#rapport/${niveau}">Lire la fiche synthétique</a>
-        ${lienPDF(niveau, 1, 'Ouvrir le PDF original', 'secondaire')}</section>
+    corps = `${voies}<div class="cartes"><section class="carte selection"><h2>Rapport du jury</h2>
+        ${annees.length > 1 ? `<label for="annee-rapport">Année
+          <select id="annee-rapport" data-niveau="${niveau}">${annees.map(annee =>
+            `<option value="${annee}">${annee}</option>`).join('')}</select></label>` : '<small>SESSION 2026</small>'}
+        <div id="contenu-rapport" aria-live="polite">${contenuCarteRapport(niveau, '2026')}</div></section>
       <section class="carte"><h2>Attendus des épreuves</h2>
-      <div class="liens">${rapport.epreuves.map((e,i) => retour('rapport/' + niveau + '/' + (i+1), e.titre)).join('')}</div></section>
-      <section class="carte"><h2>Sujets et exercices</h2>${sujets.map(e =>
-        `<small>${e.titre.toUpperCase()} · 2026</small><p class="sujet">« ${e.sujet} »</p>`).join('')}</section></div>${agreg || niveau === '5' ? annales(segment) : ''}`;
+      <div class="liens" id="liens-attendus">${liensAttendus(niveau, '2026')}</div></section>
+      <section class="carte sujets-concours"><h2>Sujets et exercices</h2>
+      ${annees.length > 1 ? `<label class="annee-concours" for="annee-concours">Année
+        <select id="annee-concours" data-niveau="${niveau}">
+          ${annees.map(annee => `<option value="${annee}">${annee}</option>`).join('')}
+        </select></label>` : '<small>SESSION 2026</small>'}
+      <div id="sujets-concours" aria-live="polite">${sujetsConcours(niveau, '2026')}</div></section></div>`;
   }
   return `<h1>S’entraîner,<br><em>épreuve par épreuve</em></h1>
     <div class="onglets" aria-label="Examen ou concours">${boutons}</div>${corps}${methodes}`;
 }
 
-function synthese(niveau) {
-  const rapport = rapports[niveau];
+function synthese(niveau, annee = '2026') {
+  const rapport = rapportConcours(niveau, annee);
   const agreg = niveau === 'agregation';
-  const titre = agreg ? 'Agrégation externe' : 'CAPES externe bac +' + niveau;
+  const titre = agreg ? 'Agrégation externe' : 'CAPES externe' + (annee === '2026' ? ' bac +' + niveau : '');
   const lien = agreg ? 'exercices/agregation' : 'exercices/capes/' + niveau;
   return `${retour(lien, 'Exercices / ' + titre)}
-    <div class="titre-rapport"><div><small>SESSION 2026 · FICHE SYNTHÉTIQUE</small>
-    <h1>${titre}</h1></div>${lienPDF(niveau,1,'Ouvrir le PDF original','action')}</div>
+    <div class="titre-rapport"><div><small>SESSION ${annee} · FICHE SYNTHÉTIQUE</small>
+    <h1>${titre}</h1></div>${lienPDF(niveau,1,'Ouvrir le PDF original','action',annee)}</div>
     <div class="rapport"><aside class="sommaire"><h2>Dans cette fiche</h2>${rapport.epreuves.map((e,i) =>
-      retour('rapport/' + niveau + '/' + (i+1), e.titre)).join('')}</aside>
-    <div>${rapport.epreuves.map((e,i) => `<article class="epreuve" id="epreuve-${i+1}" tabindex="-1">
-      <small>${e.phase.toUpperCase()} · ${e.format}</small><h2>${e.titre}</h2><p class="donnant">${e.sujet}</p>
+      retour(routeRapport(niveau, annee, i+1), e.titre)).join('')}</aside>
+    <div>${rapport.bilan ? `<section class="epreuve"><h2>Bilan de la session</h2><p>${rapport.bilan}</p><p><a href="${rapport.source}" target="_blank" rel="noopener">Rapport officiel en ligne</a></p></section>` : ''}
+    ${rapport.epreuves.map((e,i) => `<article class="epreuve" id="epreuve-${i+1}" tabindex="-1">
+      <small>${e.phase.toUpperCase()}${e.format ? ' · ' + e.format : ''}</small><h2>${e.titre}</h2><p class="donnant">${e.sujet}</p>
       <h3>Ce que le jury attend</h3><p>${e.attendus}</p>
       <h3>Erreurs relevées</h3><p>${e.erreurs}</p>
       ${[
@@ -368,8 +401,8 @@ function synthese(niveau) {
         [e.phase === 'Oral' ? 'Exemple de prestation réussie' : 'Exemple d’élément de copie réussi', e.reussite],
         [e.phase === 'Oral' ? 'Exemple de difficulté à l’oral' : 'Exemple d’élément de copie insuffisant', e.ecueil]
       ].filter(([, exemple]) => exemple).map(([titre, [page, pages, texte]]) =>
-        `<h3>${titre}</h3><p>${texte} ${lienPDF(niveau, page, 'Rapport, p. ' + pages)}</p>`).join('')}
-      <h3>Pages à relire</h3><div class="pages">${e.sources.map(([page,t]) => lienPDF(niveau,page,'p. ' + t)).join('')}</div>
+        `<h3>${titre}</h3><p>${texte} ${lienPDF(niveau, page, 'Rapport, p. ' + pages, '', annee)}</p>`).join('')}
+      <h3>Pages à relire</h3><div class="pages">${e.sources.map(([page,t]) => lienPDF(niveau,page,'p. ' + t,'',annee)).join('')}</div>
       </article>`).join('')}</div></div>`;
 }
 

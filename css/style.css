@@ -217,3 +217,20 @@ summary{cursor:pointer}summary:focus-visible{outline:2px solid var(--bleu);outli
 .cartes-antiques figcaption{font-size:.85rem;margin-top:.35rem}
 .cartes-antiques-grille p{grid-column:1/-1;font-size:.85rem}
 .cours-antiques{margin:0;padding-inline-start:1.15rem}
+
+.sujets-concours .annee-concours{display:flex;align-items:center;gap:.55rem;margin:.7rem 0;font-size:.88rem}
+.sujets-concours .sujet{font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.35;margin:.2rem 0 .65rem;letter-spacing:normal}
+
+.correction-concours{margin:-.25rem 0 .85rem;padding-inline-start:.65rem;border-inline-start:2px solid var(--ligne);font-size:.86rem}
+.correction-concours summary{width:fit-content;color:var(--bleu);font-weight:700}
+.correction-concours[open] summary{margin-bottom:.3rem}
+.correction-concours ul{margin:.2rem 0 .35rem;padding-inline-start:1.15rem}
+
+.programme-bac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1rem;align-items:start}
+.programme-bac .banque-entree{max-width:none}
+.liste-reperes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.25rem .85rem;list-style:none;margin:.6rem 0 0;padding:0}
+.resultats.textes-notion{max-width:none}
+.grille-textes-bac{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12rem),1fr));gap:.65rem}
+.grille-textes-bac li{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.25rem;padding:.65rem .75rem;border:1px solid var(--ligne);border-radius:.35rem;background:var(--carte);min-width:0;overflow-wrap:anywhere}
+.grille-textes-bac li>a{margin-top:auto;padding-top:.25rem}
+@media(max-width:780px){.programme-bac{grid-template-columns:1fr}}

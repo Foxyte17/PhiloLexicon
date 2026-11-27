@@ -151,8 +151,11 @@ function animerVisualisation() {
 }
 
 function afficher(deplacement) {
-  const [page, section, sousSection] = (location.hash.slice(1) || 'frise').split('/');
+  const [page, section, sousSection, precision] = (location.hash.slice(1) || 'frise').split('/');
   let onglet = page;
+  const archiveRapport = page === 'rapport' && /^202[2-5]$/.test(sousSection) && rapportConcours(section, sousSection);
+  const anneeRapport = archiveRapport ? sousSection : '2026';
+  const numeroRapport = archiveRapport ? precision : sousSection;
   if (Object.hasOwn(parId, page)) {
     onglet = 'philosophes';
     contenu.innerHTML = fiche(parId[page]);
@@ -181,7 +184,7 @@ function afficher(deplacement) {
     contenu.innerHTML = sujetsNotion(section, sousSection);
   } else if (page === 'rapport' && ['3','5','agregation'].includes(section)) {
     onglet = 'exercices';
-    contenu.innerHTML = synthese(section);
+    contenu.innerHTML = synthese(section, anneeRapport);
   } else {
     onglet = 'frise';
     contenu.innerHTML = frise();
@@ -192,7 +195,7 @@ function afficher(deplacement) {
     else lien.removeAttribute('aria-current');
   }
   document.title = (onglet === 'frise' ? 'Frise' : contenu.querySelector('h1').innerText.replace(/\s+/g, ' ')) + ' | PhiloLexicon';
-  const cible = page === 'rapport' && /^[1-7]$/.test(sousSection) && contenu.querySelector('#epreuve-' + sousSection);
+  const cible = page === 'rapport' && /^[1-7]$/.test(numeroRapport) && contenu.querySelector('#epreuve-' + numeroRapport);
   if (cible) {
     cible.scrollIntoView({block:'start'});
     cible.focus({preventScroll:true});
@@ -213,6 +216,14 @@ contenu.addEventListener('input', event => {
   if (event.target.id === 'recherche') filtrerIndex();
 });
 contenu.addEventListener('change', event => {
+  if (event.target.id === 'annee-rapport') {
+    const {value: annee, dataset: {niveau}} = event.target;
+    document.getElementById('contenu-rapport').innerHTML = contenuCarteRapport(niveau, annee);
+    document.getElementById('liens-attendus').innerHTML = liensAttendus(niveau, annee);
+  }
+  if (event.target.id === 'annee-concours') {
+    document.getElementById('sujets-concours').innerHTML = sujetsConcours(event.target.dataset.niveau, event.target.value);
+  }
   if (event.target.id === 'notion-bac') location.hash = 'notion/' + event.target.dataset.voie + '/' + event.target.value;
   if (event.target.id === 'periode') location.hash = 'philosophes' + (event.target.value ? '/' + event.target.value : '');
 });
