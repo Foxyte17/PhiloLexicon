@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>PhiloLexicon</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#contenu" class="skip">Aller au contenu</a>
+  <header><div class="barre">
+    <a class="marque" href="#frise">Philo<span>Lexicon</span></a>
+    <nav aria-label="Navigation principale"><a href="#frise">Frise</a><a href="#philosophes">Philosophes</a><a href="#courants">Courants</a><a href="#lexique">Lexique</a><a href="#exercices">Exercices</a><a href="#visualisation">Visualisation</a><a href="#suivi">Suivi</a></nav>
+    <button id="theme" type="button" aria-label="Thème sombre" aria-pressed="false"><i aria-hidden="true"></i> Clair / Sombre</button>
+  </div></header>
+  <main id="contenu" tabindex="-1"></main>
+  <noscript>Active JavaScript pour parcourir la frise et les fiches.</noscript>
+  <!-- DONNÉES -->
+  <script>const philosophes = [];</script>
+  <script src="data/periodes.js"></script>
+  <script src="data/branches.js"></script>
+  <script src="data/relations.js"></script>
+  <script src="data/lexique.js"></script>
+  <script src="data/courants.js"></script>
+  <script src="data/banque-bac.js"></script>
+  <script src="data/exercices.js"></script>
+  <!-- PHILOSOPHES -->
+  <script src="data/philosophes/socrate.js"></script>
+  <script src="data/philosophes/platon.js"></script>
+  <script src="data/philosophes/aristote.js"></script>
+  <script src="data/philosophes/epicure.js"></script>
+  <script src="data/philosophes/plotin.js"></script>
+  <script src="data/philosophes/bouddha.js"></script>
+  <script src="data/philosophes/nagarjuna.js"></script>
+  <script src="data/philosophes/confucius.js"></script>
+  <script src="data/philosophes/zhuangzi.js"></script>
+  <script src="data/philosophes/thomas.js"></script>
+  <script src="data/philosophes/anselme.js"></script>
+  <script src="data/philosophes/averroes.js"></script>
+  <script src="data/philosophes/avicenne.js"></script>
+  <script src="data/philosophes/maimonide.js"></script>
+  <script src="data/philosophes/shankara.js"></script>
+  <script src="data/philosophes/zhu-xi.js"></script>
+  <script src="data/philosophes/montaigne.js"></script>
+  <script src="data/philosophes/machiavel.js"></script>
+  <script src="data/philosophes/erasme.js"></script>
+  <script src="data/philosophes/wang-yangming.js"></script>
+  <script src="data/philosophes/descartes.js"></script>
+  <script src="data/philosophes/spinoza.js"></script>
+  <script src="data/philosophes/hume.js"></script>
+  <script src="data/philosophes/kant.js"></script>
+  <script src="data/philosophes/hegel.js"></script>
+  <script src="data/philosophes/rousseau.js"></script>
+  <script src="data/philosophes/nietzsche.js"></script>
+  <script src="data/philosophes/arendt.js"></script>
+  <script src="data/philosophes/beauvoir.js"></script>
+  <script src="data/philosophes/foucault.js"></script>
+  <script src="data/philosophes/ciceron.js"></script>
+  <script src="data/philosophes/lucrece.js"></script>
+  <script src="data/philosophes/pyrrhon.js"></script>
+  <script src="data/philosophes/zenon-kition.js"></script>
+  <script src="data/philosophes/cleanthe.js"></script>
+  <script src="data/philosophes/chrysippe.js"></script>
+  <script src="data/philosophes/senque.js"></script>
+  <script src="data/philosophes/epictete.js"></script>
+  <script src="data/philosophes/marc-aurele.js"></script>
+  <script src="data/philosophes/sextus-empiricus.js"></script>
+  <script src="data/philosophes/augustin.js"></script>
+  <script src="data/philosophes/occam.js"></script>
+  <script src="data/philosophes/bacon.js"></script>
+  <script src="data/philosophes/hobbes.js"></script>
+  <script src="data/philosophes/locke.js"></script>
+  <script src="data/philosophes/malebranche.js"></script>
+  <script src="data/philosophes/leibniz.js"></script>
+  <script src="data/philosophes/vico.js"></script>
+  <script src="data/philosophes/wolff.js"></script>
+  <script src="data/philosophes/berkeley.js"></script>
+  <script src="data/philosophes/montesquieu.js"></script>
+  <script src="data/philosophes/diderot.js"></script>
+  <script src="data/philosophes/condillac.js"></script>
+  <script src="data/philosophes/smith.js"></script>
+  <script src="data/philosophes/bentham.js"></script>
+  <script src="data/philosophes/schopenhauer.js"></script>
+  <script src="data/philosophes/comte.js"></script>
+  <script src="data/philosophes/cournot.js"></script>
+  <script src="data/philosophes/feuerbach.js"></script>
+  <script src="data/philosophes/tocqueville.js"></script>
+  <script src="data/philosophes/mill.js"></script>
+  <script src="data/philosophes/kierkegaard.js"></script>
+  <script src="data/philosophes/marx.js"></script>
+  <script src="data/philosophes/engels.js"></script>
+  <script src="data/philosophes/james.js"></script>
+  <script src="data/philosophes/freud.js"></script>
+  <script src="data/philosophes/durkheim.js"></script>
+  <script src="data/philosophes/bergson.js"></script>
+  <script src="data/philosophes/husserl.js"></script>
+  <script src="data/philosophes/weber.js"></script>
+  <script src="data/philosophes/alain.js"></script>
+  <script src="data/philosophes/mauss.js"></script>
+  <script src="data/philosophes/russell.js"></script>
+  <script src="data/philosophes/jaspers.js"></script>
+  <script src="data/philosophes/heidegger.js"></script>
+  <script src="data/philosophes/wittgenstein.js"></script>
+  <script src="data/philosophes/benjamin.js"></script>
+  <script src="data/philosophes/popper.js"></script>
+  <script src="data/philosophes/jankelovitch.js"></script>
+  <script src="data/philosophes/jonas.js"></script>
+  <script src="data/philosophes/aron.js"></script>
+  <script src="data/philosophes/sartre.js"></script>
+  <script src="data/philosophes/levinas.js"></script>
+  <script src="data/philosophes/levi-strauss.js"></script>
+  <script src="data/philosophes/merleau-ponty.js"></script>
+  <script src="data/philosophes/weil.js"></script>
+  <script src="data/philosophes/hersch.js"></script>
+  <script src="data/philosophes/ricoeur.js"></script>
+  <script src="data/philosophes/anscombe.js"></script>
+  <script src="data/philosophes/murdoch.js"></script>
+  <script src="data/philosophes/rawls.js"></script>
+  <script src="data/philosophes/bachelard.js"></script>
+  <script src="data/philosophes/dworkin.js"></script>
+  <script src="data/philosophes/simondon.js"></script>
+  <script src="data/philosophes/putnam.js"></script>
+  <script src="data/philosophes/anaximandre.js"></script>
+  <script src="data/philosophes/anaximene.js"></script>
+  <script src="data/philosophes/pythagore.js"></script>
+  <script src="data/philosophes/parmenides.js"></script>
+  <script src="data/philosophes/leucippe.js"></script>
+  <script src="data/philosophes/protagoras.js"></script>
+  <script src="data/philosophes/gorgias.js"></script>
+  <script src="data/philosophes/democrite.js"></script>
+  <script src="data/philosophes/hippias.js"></script>
+  <script src="data/philosophes/hypatie.js"></script>
+  <script src="data/philosophes/margaret-more.js"></script>
+  <script src="data/philosophes/tullia-d-aragon.js"></script>
+  <script src="data/philosophes/elena-cornaro-piscopia.js"></script>
+  <script src="data/philosophes/elisabeth-de-boheme.js"></script>
+  <script src="data/philosophes/emilie-du-chatelet.js"></script>
+  <script src="data/philosophes/olympe-de-gouges.js"></script>
+  <script src="data/philosophes/mary-wollstonecraft.js"></script>
+  <script src="data/philosophes/jenny-d-hericourt.js"></script>
+  <script src="data/philosophes/lou-andreas-salome.js"></script>
+  <script src="data/philosophes/leontine-zanta.js"></script>
+  <script src="js/etat.js"></script>
+  <script src="js/bac.js"></script>
+  <script src="js/vues.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

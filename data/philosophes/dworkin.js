@@ -1,0 +1,23 @@
+// Repères de la frise. Les rubriques rédigées pourront être validées séparément.
+philosophes.push({
+  "id": "dworkin",
+  "n": "Dworkin",
+  "nom": "Dworkin",
+  "periode": "contemporaine",
+  "br": "occident",
+  "s": 2,
+  "dates": "1931 - 2013",
+  "concepts": [],
+  "sources": [
+    ["Espace éthique · Prendre les droits au sérieux", "https://www.espace-ethique.org/ressources/article/ronald-dworkin-prendre-les-droits-au-serieux-et-interroger-le-droit-individuel-au"],
+    ["OpenEdition · La théorie de l’égalité des ressources", "https://books.openedition.org/editionscnrs/51967?lang=fr"],
+    ["Baripedia · La théorie de l’égalité des ressources de Ronald Dworkin", "https://baripedia.org/wiki/La_th%C3%A9orie_de_l%E2%80%99%C3%A9galit%C3%A9_des_ressources_de_Ronald_Dworkin"],
+    ["France Culture · Podcast sur Dworkin", "https://www.radiofrance.fr/franceculture/podcasts/le-bien-commun?search=dworkin"]
+  ],
+  "rubriques": {
+    "Repères biographiques": "<p>Ronald Dworkin (1931 - 2013) est un philosophe américain spécialisé en philosophie du droit, reconnu comme l’un des penseurs les plus influents du domaine au XXe siècle.</p><p>Il a exercé comme professeur à Oxford, New York University et University College London, et a formé une grande partie de sa réflexion en dialogue et en critique avec le positivisme juridique de Herbert Hart.</p><p>Après des études à Harvard et à Oxford, il mène une double carrière entre les États-Unis et l’Angleterre : juriste et avocat, puis enseignant universitaire, surtout à Yale, Oxford et New York University.</p><p>Il a reçu le prix Holberg et le prix Balzan pour ses contributions à la théorie et à la philosophie du droit.</p>",
+    "Idées essentielles": "<p>Il critique profondément le positivisme juridique, en particulier la séparation stricte du droit et de la morale qu’il observe chez Hart.</p><p>Le droit doit être interprété à la lumière des principes moraux et de justice d’une communauté politique.</p><p>La loi n’est pas un simple ensemble de règles, mais un « roman collectif » dont chaque juge est à la fois l’héritier et l’interprète (À vérifier).</p><p>La théorie de « l’intégrité du droit » cherche la cohérence et l’intégrité des principes dans les cas dits « difficiles » (À vérifier).</p><p>Le principe d’égalité s’entend comme le droit à une « égale attention et un égal respect » de la part de l’État envers chaque individu (À vérifier).</p><p>L’égalité véritable ne se réduit pas à un traitement identique : elle exige de traiter chaque personne comme un égal, dans sa dignité et sa singularité.</p><p>Il refuse d’opposer frontalement liberté et égalité : la liberté véritable ne s’exerce que dans le cadre d’une égalité réelle.</p>",
+    "Œuvres majeures": "<p><em>Taking Rights Seriously</em> (1977) est son ouvrage majeur : vite devenu une référence centrale en philosophie du droit, il expose sa critique du positivisme et sa théorie du droit comme intégrité.</p><p><em>Life’s Dominion</em> (1993) intervient dans les grands débats publics, notamment sur l’avortement.</p><p>La note du vault mentionne aussi son engagement sur la relation entre religion et politique, sans autre titre d’ouvrage.</p>",
+    "Sa place dans le libéralisme et l’égalité des ressources": "<p>Dans le libéralisme, Dworkin fait de l’égalité le noyau à partir duquel tous les autres droits prennent sens.</p><p>Le fondement de la justice est le respect égal de la valeur de chaque citoyen : toutes les politiques publiques et les décisions juridiques doivent viser à garantir ce respect.</p><p>Il distingue les inégalités qui résultent de choix personnels, dont l’individu reste responsable, et celles qui relèvent de circonstances indépendantes de la volonté, comme le handicap ou les dotations naturelles.</p><p>Son modèle d’« égalité des ressources » vise à compenser moralement et matériellement les inégalités de départ, tout en responsabilisant chacun sur ses propres décisions.</p><p>L’État juste reconnaît l’égale valeur de toutes les conceptions du bien, sans privilégier un mode de vie sur un autre, dans la mesure où cela n’empiète pas sur les droits d’autrui.</p><p>Cette réflexion aboutit à une justification philosophique de la discrimination positive, dès lors qu’il s’agit de compenser des désavantages non imputables à la responsabilité individuelle.</p><p>Le principe d’égalité combine ainsi une exigence de respect inconditionnel de chaque personne et un souci concret de justice dans la répartition des ressources.</p><p>Pour prolonger : <a href=\"https://www.radiofrance.fr/franceculture/podcasts/le-bien-commun?search=dworkin\" target=\"_blank\" rel=\"noopener\">Podcast France Culture sur Dworkin</a>.</p>"
+  }
+});

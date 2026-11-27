@@ -1,0 +1,27 @@
+// Repères de la frise. Les rubriques rédigées pourront être validées séparément.
+philosophes.push({
+  "id": "anaximandre",
+  "n": "Anaximandre",
+  "nom": "Anaximandre",
+  "periode": "avant",
+  "br": "occident",
+  "s": 3,
+  "dates": "vers 610 - vers 546 av. J.-C.",
+  "concepts": ["apeiron"],
+  "ecole": "milesiens",
+  "ecoles": [],
+  "sources": [
+    ["Persée · Métis (1996)", "https://www.persee.fr/doc/metis_1105-2201_1996_num_11_1_1046"],
+    ["Wikipédia · Anaximandre", "https://fr.wikipedia.org/wiki/Anaximandre"],
+    ["Gomperz · Les penseurs de la Grèce, tome I, livre I, chapitre 1, III", "https://fr.wikibooks.org/wiki/Philosophie/Anaximandre_de_Milet/Theodor_Gomperz"],
+    ["Internet Encyclopedia of Philosophy · Anaximandre", "https://iep.utm.edu/anaximander/"],
+    ["450.fm · Cheminement vers l’infini d’une matière spiritualisée", "https://450.fm/2024/12/03/cheminement-vers-linfini-dune-matiere-spiritualisee-avec-le-grand-philosophe-grec-anaximandre-de-milet/"],
+    ["HAL · Trois schèmes de l’infini chez les présocratiques", "https://hal.science/hal-05028821v1/document"]
+  ],
+  "rubriques": {
+    "Repères biographiques": "<p>Anaximandre est fils de Praxiadès ; comme Thalès, il est Milésien, et Gomperz le présente comme son ami et son disciple probable.</p><p>Il partage sa vie entre les méditations profondes et les affaires de l’État.</p><p>Son traité <em>De la nature</em>, première exposition en prose de doctrines scientifiques dans la littérature grecque, est publié vers 547.</p><p>Apollodore, cité par Diogène Laërce, le dit âgé de soixante-quatre ans la seconde année de la 58e olympiade, et mort peu après (Pléiade, A I, 2).</p><p>Il n’en reste que quelques lignes, pas une seule phrase complète.</p><p>On lui attribue la première carte géographique, la construction d’une sphère et l’introduction du gnomon (Diogène Laërce, Suidas ; Pléiade, A I, 2 et A II).</p>",
+    "Idées essentielles": "<p>Il cherche l’ἀρχή (<em>archè</em>, lat. <em>principium</em>), l’origine unique des choses, sans s’arrêter à l’eau de Thalès.</p><p>Cette origine est l’ἄπειρον (<em>apeiron</em>, lat. <em>indefinitum</em>), une matière illimitée et indéterminée, sans commencement ni fin.</p><p>La φύσις (<em>physis</em>, lat. <em>natura</em>) est pensée comme un devenir réglé, où chaque être apparaît puis disparaît.</p><p>Le πέρας (<em>peras</em>, lat. <em>terminus</em>) désigne la limite qui distingue les êtres particuliers de l’illimité qui les produit.</p><p>Chaque chose rend aux autres justice et réparation de son injustice « selon l’ordre du temps » (Simplicius, <em>Commentaire sur la Physique d’Aristote</em>, 24, 13 ; Pléiade, A IX).</p><p>La nature vaut ainsi comme un ordre légal universel, et non comme le caprice des dieux.</p><p>Il rompt avec la voûte céleste en faisant planer la Terre librement dans l’espace.</p>",
+    "Œuvres majeures": "<p><em>De la nature</em> est son principal traité connu : il y rassemble ses recherches sur l’origine du monde, de la Terre et des vivants.</p><p>Publié peu de temps avant sa mort, il ne subsiste que par quelques lignes rapportées par les auteurs anciens.</p><p>Suidas cite aussi <em>Le Tour de la Terre</em>, <em>Sur les fixes</em> et <em>La Sphère</em>, et lui attribue une esquisse générale de la géométrie (Pléiade, A II).</p><p>Diogène Laërce parle d’un sommaire de ses opinions, rédigé sous la forme de têtes de chapitres (Pléiade, A I, 2).</p>",
+    "Sa cosmologie et sa place parmi les Milésiens": "<p>La matière primordiale se différencie d’abord en froid et en chaud. Un mouvement tourbillonnant - le δίνη (<em>dinê</em>, lat. <em>vertex</em>) - dispose ensuite les matières les unes au-dessus des autres selon leur densité.</p><p>Au centre, la Terre est un cylindre dont le diamètre est trois fois la hauteur : elle ne repose sur rien et reste en place parce qu’elle est également distante de tous les points de la sphère céleste (À vérifier : le Pléiade, A X, donne le rapport inverse).</p><p>Une sphère de feu enveloppe l’air qui entoure la Terre, comme l’écorce enveloppe un arbre (Pseudo-Plutarque, <em>Stromates</em>, 2 ; Pléiade, A X).</p><p>L’eau recouvrirait d’abord la surface de la Terre, mais Alexandre attribue cette idée aux Milésiens en général, sans nommer Anaximandre (Pléiade, p. 37) (À vérifier).</p><p>La mer actuelle ne serait que le reste de cette eau primitive, réduite par l’évaporation sous l’action du Soleil ; Gomperz rapproche cette idée de l’observation des deltas et des coquillages marins recueillis sur le continent.</p><p>Le cercle de feu se serait ensuite brisé en roues pourvues d’ouvertures : le Soleil, la Lune et les astres seraient ce feu vu à travers ces trous, et les éclipses viendraient de l’obstruction des ouvertures.</p><p>Les premiers animaux seraient nés dans l’humide, enveloppés d’une écorce épineuse qu’ils brisent en gagnant un milieu plus sec (Aétius, <em>Opinions</em>, V, XIX, 4 ; Pléiade, A XXX).</p><p>Les premiers hommes auraient été formés dans des poissons ou des animaux semblables, et en seraient sortis une fois capables de se nourrir (Censorinus, <em>Du jour de la naissance</em>, IV, 7).</p><p>Plutarque, qui critique cette thèse, rapporte qu’ils s’y nourrissaient comme les requins (<em>Propos de table</em>, VIII, VIII, 4, 730 E).</p><p>Rien de ce qui naît ne subsiste : la matière éternelle reprend tout à elle. Avec Thalès et Anaximène, Anaximandre est ainsi le vrai créateur de la science de la nature en Grèce, le premier à avoir cherché une explication physique de l’ensemble du monde.</p>"
+  }
+});
