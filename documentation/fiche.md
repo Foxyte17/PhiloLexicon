@@ -42,7 +42,7 @@ Le champ `concepts` crée automatiquement les liens vers le lexique. Lors de l�
 
 ## 3. Sources à croiser
 
-Utiliser le dossier de sources fourni pour le lot et les sources ouvertes effectivement consultées pendant la session, par exemple Wikisource, la Stanford Encyclopedia of Philosophy, l’Internet Encyclopedia of Philosophy, OpenEdition ou une traduction française en libre accès. Écarter toute référence que l’on ne peut pas ouvrir et toute référence, date ou citation tirée de mémoire. Pour une information qui ne figure dans aucune source disponible, écrire `[À rédiger]`.
+Commencer par le corpus fourni et rechercher en priorité des travaux universitaires en français sur Cairn et Persée, puis des éditions, traductions et études francophones fiables. Vérifier les passages utilisés dans les documents effectivement consultés. Réserver les sources anglophones, y compris la Stanford Encyclopedia of Philosophy, aux points que les sources françaises accessibles ne permettent pas d’étayer. Distinguer une édition consultée directement d’un compte rendu ou d’un extrait cité par un chercheur. Écarter toute référence que l’on ne peut pas ouvrir et toute référence, date ou citation tirée de mémoire. Pour une information qui ne figure dans aucune source disponible, écrire `[À rédiger]`.
 
 Lors de l’intégration, ajouter les sources validées au tableau `sources` en conservant les liens déjà approuvés. Les références suivantes sont des exemples à consulter à nouveau si elles servent au lot.
 

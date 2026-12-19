@@ -1,13 +1,17 @@
 // Renvois entre fiches : transmission, réception, débat ou témoignage documenté.
 const relations = {
+  "lu-jiuyuan": ["zhu-xi"],
+  "zhu-xi": ["lu-jiuyuan"],
   "kapila": ["ishvarakrishna"],
   "ishvarakrishna": ["kapila"],
   "badarayana": ["shankara", "ramanuja"],
   "shankara": ["badarayana"],
   "ramanuja": ["badarayana"],
-  "thomas": ["aristote", "averroes", "avicenne"],
+  "albert-le-grand": ["thomas"],
+  "thomas": ["aristote", "averroes", "avicenne", "albert-le-grand"],
   "averroes": ["thomas", "aristote", "avicenne"],
-  "avicenne": ["aristote", "thomas", "averroes"],
+  "avicenne": ["aristote", "thomas", "averroes", "al-ghazali"],
+  "al-ghazali": ["avicenne"],
   "anselme": ["augustin"],
   "augustin": ["platon", "anselme"],
   "kant": [
@@ -127,6 +131,9 @@ const relations = {
 
 // Chaque note qualifie le lien dans les deux sens.
 const precisionsRelations = [
+  [["avicenne","al-ghazali"],"Avicenne meurt en 1037. Né vers 1058, Al-Ghazālī étudie ses écrits. Dans le <em>Miʿyār al-ʿilm</em>, il puise notamment dans le traité des définitions d’Avicenne pour exposer la logique à des lecteurs formés au droit et à la théologie.","Jules Janssens, étude des sources du Miʿyār al-ʿilm, p. 39-66 (Cairn)","https://www.cairn.info/load_pdf.php?ID_ARTICLE=AHDLM_069_0039&download=1#page=2"],
+  [["lu-jiuyuan","zhu-xi"],"Débat sur la conduite de l’étude au lac des Oies en 1175. Leur controverse sur le <em>taiji</em> se développe plus tard par lettres.","Guillaume Dutournier, « Controverse et identité lettrée », p. LXX-LXXI et CVII-CX","https://www.academia.edu/35363728/Dutournier2012_Controverse_et_identite_lettre_e_Zhu_Xi_et_Lu_Jiuyuan_pdf"],
+  [["albert-le-grand","thomas"],"Thomas suit Albert de Paris à Cologne en 1248 et y reçoit son enseignement au sein du centre d’études dominicain.","Fernand Van Steenberghen, p. 15 (Persée)","https://www.persee.fr/doc/barb_0001-4133_1966_num_52_1_54703"],
   [["kapila","ishvarakrishna"],"La tradition du Sāṃkhya fait remonter à Kapila l’enseignement que synthétise Īśvarakṛṣṇa, après plusieurs générations de transmission.","Internet Encyclopedia of Philosophy, Sāṅkhya","https://iep.utm.edu/sankhya/"],
   [["badarayana","shankara"],"Shankara expose sa lecture non dualiste des Upaniṣad en commentant les <em>Brahmasūtra</em> attribués à Bādarāyaṇa.","Stanford Encyclopedia of Philosophy, Śaṅkara","https://plato.stanford.edu/entries/shankara/"],
   [["badarayana","ramanuja"],"Dans le <em>Śrībhāṣya</em>, Rāmānuja propose un commentaire des <em>Brahmasūtra</em> attribués à Bādarāyaṇa.","Internet Encyclopedia of Philosophy, Rāmānuja","https://iep.utm.edu/ramanuja/"],

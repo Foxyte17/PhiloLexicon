@@ -178,7 +178,7 @@ const lignesAsie = {
     ["legisme",["shang-yang","han-fei"],true],
     ["ecole-des-noms",["hui-shi"]],
     ["naturalistes",["zou-yan"]],
-    ["neoconfucianisme",["zhu-xi"]],
+    ["neoconfucianisme",["zhu-xi","lu-jiuyuan"]],
     ["neoconfucianisme",["wang-yangming"]],
     ["maoisme",["mao"]]
   ],
@@ -203,6 +203,7 @@ function lignesAsieFrise(br, liste) {
   const lignes = [];
   for (const [courant, ids, succession, origine] of lignesAsie[br]) {
     const membres = ids.map(id => disponibles.get(id)).filter(Boolean);
+    const debat = membres.length === 2 && ids.includes('lu-jiuyuan');
     if (!membres.length) continue;
     const arrets = membres.map((p, index) => {
       disponibles.delete(p.id);
@@ -211,7 +212,7 @@ function lignesAsieFrise(br, liste) {
       return '<li>' + reprise + point(p) + precision + '</li>';
     }).join('');
     const source = origine ? `<small class="origine-courant">↳ <a href="#${origine}">${nom(parId[origine])}</a> · commentaires</small>` : '';
-    lignes.push(`<div class="metro-ligne ${courant}"><strong>${nomEcole(courant)}</strong>${source}<ul>${arrets}</ul></div>`);
+    lignes.push(`<div class="metro-ligne ${courant}"><strong>${nomEcole(courant)}</strong>${source}<ul${debat ? ' class="debat-asie" aria-label="Débat entre Zhu Xi et Lu Jiuyuan"' : ''}>${arrets}</ul></div>`);
   }
   return '<div class="metro-lignes lignes-asie">' + lignes.join('') + '</div>' + pointsCadres([...disponibles.values()]);
 }
@@ -235,7 +236,7 @@ function cartesAntiques() {
 }
 
 function lignesHeritage() {
-  return `<svg class="lignes-heritage" role="img" aria-label="Héritages de Platon et d’Aristote, reprise de Plotin par Saint Augustin, continuité de Pyrrhon à Sextus et reprise du scepticisme par Montaigne et Hume et dialogue de Socrate avec les Sophistes">
+  return `<svg class="lignes-heritage" role="img" aria-label="Héritages de Bādarāyaṇa vers le Vedānta médiéval et du confucianisme vers le néoconfucianisme, héritages de Platon et d’Aristote, enseignement d’Albert le Grand à Thomas d’Aquin, reprise de Plotin par Saint Augustin, continuité de Pyrrhon à Sextus et reprise du scepticisme par Montaigne et Hume et dialogue de Socrate avec les Sophistes">
     <defs><marker id="pointe-heritage" viewBox="0 0 7 8" refX="7" refY="4" markerWidth="7" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
       <path d="M1 1 L7 4 L1 7" fill="none" stroke="context-stroke" stroke-width="1.5"/>
     </marker></defs>
@@ -245,9 +246,13 @@ function lignesHeritage() {
     <path data-trace="plotin-augustin" class="trait-platonicien" marker-end="url(#pointe-heritage)"/>
     <path data-trace="aristotelisme-arabe" class="trait-aristotelicien" marker-end="url(#pointe-heritage)"/>
     <path data-trace="thomas" class="trait-aristotelicien" marker-end="url(#pointe-heritage)"/>
+    <path data-trace="albert-thomas" class="trait-aristotelicien" marker-end="url(#pointe-heritage)"/>
+    <path data-trace="avicenne-ghazali" class="trait-avicennien" marker-end="url(#pointe-heritage)"/>
     <path data-trace="pyrrhonisme" class="trait-sceptique" marker-end="url(#pointe-heritage)"/>
     <path data-trace="scepticisme-montaigne" class="trait-sceptique" marker-end="url(#pointe-heritage)"/>
     <path data-trace="scepticisme" class="trait-sceptique" marker-end="url(#pointe-heritage)"/>
+    <path data-trace="heritage-inde" marker-end="url(#pointe-heritage)"/>
+    <path data-trace="heritage-chine" marker-end="url(#pointe-heritage)"/>
     <path data-trace="sophistes" class="trait-dialogue"/>
   </svg>`;
 }

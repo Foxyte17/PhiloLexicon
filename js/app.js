@@ -33,9 +33,67 @@ function actualiserTracesFrise() {
   tracerLignesHeritage();
 }
 
+// Relier les deux périodes en suivant les espaces libres entre les branches.
+function tracerHeritagesAsie(calque) {
+  const cadre = calque.getBoundingClientRect();
+  const branchesAsie = periode => Array.from(contenu.querySelectorAll('.' + periode + ' .frise-branche'), el => el.getBoundingClientRect());
+  const antiques = branchesAsie('antiquite');
+  const medievales = branchesAsie('moyen-age');
+  const liens = [
+    ['inde', '.vedanta a[href="#badarayana"]', '.vedanta > strong'],
+    ['chine', '.confucianisme > strong', '.neoconfucianisme > strong']
+  ];
+  liens.forEach(([branche, selecteurDepart, selecteurFin], index) => {
+    const trait = calque.querySelector('[data-trace="heritage-' + branche + '"]');
+    const depart = contenu.querySelector('.antiquite .' + branche + ' ' + selecteurDepart);
+    const fin = contenu.querySelector('.moyen-age .' + branche + ' ' + selecteurFin);
+    if (!depart || !fin) {
+      trait.removeAttribute('d');
+      return;
+    }
+    const origine = depart.closest('.frise-branche').getBoundingClientRect();
+    const cible = fin.closest('.frise-branche').getBoundingClientRect();
+    const titre = fin.getBoundingClientRect();
+    let debut;
+    const sortie = origine.left + 4;
+    if (branche === 'inde') {
+      const station = depart.closest('li');
+      const rect = station.getBoundingClientRect();
+      const point = getComputedStyle(station, '::before');
+      const cx = rect.left + parseFloat(point.left) + parseFloat(point.width) / 2;
+      const cy = rect.top + parseFloat(point.top) + parseFloat(point.height);
+      debut = [[cx, cy], [cx, origine.bottom - 4], [sortie, origine.bottom - 4]];
+    } else {
+      const rect = depart.getBoundingClientRect();
+      const cy = rect.top + rect.height / 2;
+      debut = [[rect.left - 1, cy], [sortie, cy]];
+    }
+    const basRangee = Math.max(...antiques.filter(r => Math.abs(r.top - origine.top) < 2).map(r => r.bottom));
+    const bas = basRangee + 3 + index * 3;
+    const haut = cible.top - 3 - index * 3;
+    const entree = cible.left + 4;
+    const cy = titre.top + titre.height / 2;
+    const detour = [];
+    // Sur plusieurs rangées, passer par la marge extérieure pour contourner les autres cartes.
+    const entete = contenu.querySelector('.moyen-age .dates-periode')?.getBoundingClientRect();
+    if (antiques.some(r => r.top > basRangee) || medievales.some(r => r.top < cible.top - 2) ||
+        (entete && sortie <= entete.right + 4)) {
+      const bord = cadre.right - 2 - index * 4;
+      detour.push([bord, bas], [bord, haut]);
+    } else {
+      detour.push([sortie, haut]);
+    }
+    const points = [...debut, [sortie, bas], ...detour, [entree, haut], [entree, cy], [titre.left - 1, cy]];
+    trait.setAttribute('d', points.map(([px, py], i) => (i ? 'L' : 'M') +
+      Math.round(px - cadre.left) + ' ' + Math.round(py - cadre.top)).join(' '));
+
+  });
+}
+
 function tracerLignesHeritage() {
   const calque = contenu.querySelector('.lignes-heritage');
   if (!calque) return;
+  tracerHeritagesAsie(calque);
   const cadre = calque.getBoundingClientRect();
   const mesurer = selecteur => contenu.querySelector(selecteur)?.getBoundingClientRect();
   const x = valeur => Math.round(valeur - cadre.left);
@@ -140,6 +198,27 @@ function tracerLignesHeritage() {
       ' H ' + (pointAugustin.gauche - 1));
   } else tracer('plotin-augustin');
 
+
+  const disqueAlbert = mesurer('.moyen-age .occident .point[href="#albert-le-grand"] .disque');
+  const disqueThomas = mesurer('.moyen-age .occident .point[href="#thomas"] .disque');
+  if (disqueAlbert && disqueThomas) {
+    // La marge réservée à gauche du groupe évite les noms et le titre Thomisme.
+    const marge = x(Math.min(disqueAlbert.left, disqueThomas.left)) - 6;
+    tracer('albert-thomas', 'M ' + x(disqueAlbert.left) + ' ' + milieu(disqueAlbert) +
+      ' H ' + marge + ' V ' + milieu(disqueThomas) + ' H ' + (x(disqueThomas.left) - 1));
+  } else tracer('albert-thomas');
+
+  const pointAvicenne = '.moyen-age .arabe .point[href="#avicenne"]';
+  const disqueAvicenne = mesurer(pointAvicenne + ' .disque');
+  const disqueGhazali = mesurer('.moyen-age .arabe .point[href="#al-ghazali"] .disque');
+  const groupeAvicenne = contenu.querySelector(pointAvicenne)?.closest('.ecole')?.getBoundingClientRect();
+  if (disqueAvicenne && disqueGhazali && groupeAvicenne) {
+    // Contourner le groupe par le bas pour laisser lisibles les deux noms et le titre.
+    const bas = y(groupeAvicenne.bottom) + 3;
+    const gauche = x(Math.min(groupeAvicenne.left, disqueGhazali.left)) - 6;
+    tracer('avicenne-ghazali', 'M ' + x(disqueAvicenne.left + disqueAvicenne.width / 2) + ' ' + y(disqueAvicenne.bottom) +
+      ' V ' + bas + ' H ' + gauche + ' V ' + milieu(disqueGhazali) + ' H ' + (x(disqueGhazali.left) - 1));
+  } else tracer('avicenne-ghazali');
 
   if (ouest && aristote && sectionTardive && neoplatonisme && medieval && ouestMedieval && arabeMedieval) {
     const coude = Math.max(x(aristote.right) + 8, x(ouest.right) - 41);
