@@ -250,6 +250,7 @@ function lignesHeritage() {
     <path data-trace="avicenne-ghazali" class="trait-avicennien" marker-end="url(#pointe-heritage)"/>
     <path data-trace="pyrrhonisme" class="trait-sceptique" marker-end="url(#pointe-heritage)"/>
     <path data-trace="scepticisme-montaigne" class="trait-sceptique" marker-end="url(#pointe-heritage)"/>
+    <path data-trace="la-boetie-montaigne" stroke="var(--muted)" marker-end="url(#pointe-heritage)"><title>De La Boétie vers Montaigne</title></path>
     <path data-trace="scepticisme" class="trait-sceptique" marker-end="url(#pointe-heritage)"/>
     <path data-trace="heritage-inde" marker-end="url(#pointe-heritage)"/>
     <path data-trace="heritage-chine" marker-end="url(#pointe-heritage)"/>
@@ -334,7 +335,7 @@ function depot() {
       <label class="depot-fichier">Déposer un fichier<input id="depot-fichier" type="file" accept=".txt,.md,.docx,.odt,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text"></label>
       <p class="depot-avertissement" data-depot-fichier-info></p>
       <label>Grille officielle ou rapport du jury (facultatif)<textarea id="depot-rapport" rows="4" placeholder="Coller les attendus ou la synthèse du rapport"></textarea></label>
-      <p class="depot-avertissement">Si la grille officielle manque, les jurys le signaleront et donneront une appréciation qualitative plutôt qu’une note précise.</p>
+      <p class="depot-avertissement">Sans grille officielle, chaque jury le précise et propose une estimation prudente sur 20 ou une fourchette.</p>
       <div class="depot-actions">
         <button type="button" data-depot-copier="a" data-depot-ouvrir="https://chatgpt.com/">Copier Jury A + ouvrir ChatGPT</button>
         <button type="button" data-depot-copier="b" data-depot-ouvrir="https://gemini.google.com/">Copier Jury B + ouvrir Gemini</button>
@@ -353,8 +354,9 @@ function depot() {
       </div>
       <h2>Note et synthèse</h2>
       <div class="depot-notes">
-        <label>Note A<input id="depot-note-a" type="text" inputmode="decimal" placeholder="ex. 14"></label>
-        <label>Note B<input id="depot-note-b" type="text" inputmode="decimal" placeholder="ex. 12"></label>
+        <label>Note A<input id="depot-note-a" type="text" inputmode="decimal" placeholder="ex. 14 ou 12,5"></label>
+        <label>Note B<input id="depot-note-b" type="text" inputmode="decimal" placeholder="ex. 14 ou 12,5"></label>
+        <p class="depot-avertissement">Saisir un nombre de 0 à 20, sans « /20 ».</p>
         <p class="depot-moyenne">Moyenne : <strong id="depot-moyenne">—</strong> / 20</p>
       </div>
       <div class="depot-synthese"><label>Synthèse finale (collée depuis l’arbitre)<textarea id="depot-synthese" rows="5" placeholder="Coller la synthèse en 5 lignes"></textarea></label>
@@ -489,7 +491,8 @@ function fiche(p) {
     <aside>${rubrique('Concepts du lexique', concepts)}${rubrique('Relations', liens ? '<ul class="liste-relations">' + liens + '</ul>' : '')}
     ${concours ? rubrique('Pour le CAPES', concours) : ''}${coursAntiques(p.id)}
     ${p.source ? rubrique('Repère bibliographique', `<a href="${p.source}" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy · Maïmonide et la pensée islamique</a>`) : ''}
-    ${p.sources ? rubrique('Sources', p.sources.map(([titre, url]) => `<a href="${url}" target="_blank" rel="noopener">${titre}</a>`).join(' · ')) : ''}</aside></div>`;
+    ${p.sources ? rubrique('Sources', p.sources.map(([titre, url]) => `<a href="${url}" target="_blank" rel="noopener">${titre}</a>`).join(' · ')) : ''}
+    ${p.extraitBac ? rubrique('Extrait', `<blockquote>${proteger(p.extraitBac.texte)}</blockquote><p>${p.extraitBac.reference} · ${docBac(recueils.textes, 'Recueil du bac, p. ' + p.extraitBac.page, p.extraitBac.page)}</p>`) : ''}</aside></div>`;
 }
 
 

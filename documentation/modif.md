@@ -167,3 +167,11 @@ Sources utilisées, sans se limiter à Philosophie magazine : Stanford Encyclope
 - Restent à vérifier à l’écran en ouvrant `index.html` localement : console du navigateur sans erreur, absence de défilement horizontal vers 380 px, lisibilité des quatre rubriques, couleurs dans les deux thèmes, flèche sans chevauchement et rendu des fiches d’épreuve. Le navigateur intégré a bloqué `file://`. Les résultats du script ne valent pas vérification visuelle.
 - Ordre de travail demandé : finir la structure et les filiations de la frise, puis compléter les fiches par blocs en commençant par l’Antiquité. Poursuivre avec le Moyen Âge, puis les périodes suivantes en découpant les lots modernes et contemporains. Construire le lexique au fil des fiches pour garder des renvois cohérents. Ensuite, ajouter une pioche aléatoire parmi les sujets disponibles, puis des corrections de sujets. Les anciens rapports de jury sont reportés.
 - La session s’arrête sur ce compte rendu, à la demande de l’utilisateur.
+
+## 13. Dépôt de copies et correction croisée (19/12/2026)
+
+- `index.html`, `js/vues.js`, `js/app.js`, `css/style.css` : le dépôt de copies est accessible depuis **Exercices > Dépôt** (`#exercices/depot`), avec deux panneaux commutables **Déposer** et **Journal**. Le bandeau principal reste inchangé.
+- `js/vues.js`, `js/app.js` : import local des fichiers `.txt`, `.md`, `.docx` et `.odt`. Les `.docx` et `.odt` sont lus en texte seul ; les espaces après les points, les tabulations, les retours forcés et une ligne vide entre les paragraphes sont conservés. Aucune image ni PDF n’est lu.
+- `js/app.js` : quatre prompts prêts à copier pour Jury A, Jury B, Langue et Arbitre. Aucun appel à une IA, ni clé ni jeton. Les deux jurys donnent une note sur 20 ou une fourchette, même sans grille, avec une estimation prudente ; l’arbitre reçoit la moyenne calculée localement à partir des notes A et B.
+- `js/app.js` : calcul local de la moyenne A/B, journal des copies dans `localStorage` sous `philolexicon-depot-journal`, et téléchargement des rapports et de la synthèse en `.md`. Aucune note arbitrale séparée n’a été ajoutée.
+- Version publiée : commit `c2ffc02` poussé sur `origin/main`. La correction des prompts et la présente note sont ajoutées localement, sans push.

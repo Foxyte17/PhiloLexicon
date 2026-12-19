@@ -128,6 +128,17 @@ function tracerLignesHeritage() {
 
   const hume = mesurer('[data-scepticisme-arrivee]');
   const montaigne = mesurer('[data-scepticisme-montaigne]');
+  const laBoetie = mesurer('.point[href="#la-boetie"] .disque');
+  const disqueMontaigne = mesurer('[data-scepticisme-montaigne] .disque');
+  if (laBoetie && disqueMontaigne) {
+    const departX = x(laBoetie.left + laBoetie.width / 2);
+    const arriveeX = x(disqueMontaigne.left + disqueMontaigne.width / 2);
+    const monte = laBoetie.top > disqueMontaigne.top;
+    const departY = y(monte ? laBoetie.top : laBoetie.bottom);
+    const arriveeY = y(monte ? disqueMontaigne.bottom : disqueMontaigne.top);
+    const passage = Math.round((departY + arriveeY) / 2);
+    tracer('la-boetie-montaigne', `M ${departX} ${departY} V ${passage} H ${arriveeX} V ${arriveeY}`);
+  } else tracer('la-boetie-montaigne');
   const couloir = 3;
   if (montaigne && ouest && antiquite && sextus && hume) {
     const niveau = milieu(montaigne);
@@ -378,7 +389,8 @@ function promptDepot(role) {
   const concours = depotValeur('depot-concours') || '[Non fourni]';
   const duree = depotRemplacer(depotValeur('depot-duree'));
   const mode = depotValeur('depot-mode') || '[Non fourni]';
-  const copie = depotRemplacer(depotValeur('depot-copie'));
+  const texteCopie = document.getElementById('depot-copie')?.value ?? '';
+  const copie = texteCopie.trim() ? texteCopie : '[Non fourni]';
   const grille = depotRemplacer(depotValeur('depot-rapport'));
   if (role === 'a') {
     return `Tu es correcteur de philosophie. Tu reçois un sujet brut, les conditions et une copie.
@@ -387,7 +399,7 @@ Sujet : ${sujet}
 Concours : ${concours}
 Conditions : ${duree}, ${mode}
 Copie : ${copie}
-Grille officielle : ${grille}. Si elle n’est pas fournie ou est marquée [Non fourni], dis-le clairement et ne prétends pas connaître les attendus.
+Grille officielle : ${grille}. Si elle n’est pas fournie ou est marquée [Non fourni], dis-le clairement, ne prétends pas connaître les attendus et donne tout de même une estimation prudente sur 20 ou une fourchette.
 
 Travaille uniquement la problématisation, la thèse, le plan, l’enchaînement des idées et la rigueur des concepts. Ne corrige pas la langue.
 N’invente aucune référence, œuvre, date ou attribution. Toute référence est suivie de « À vérifier ».
@@ -403,13 +415,13 @@ Sujet : ${sujet}
 Concours : ${concours}
 Conditions : ${duree}, ${mode}
 Copie : ${copie}
-Grille officielle : ${grille}. Si elle n’est pas fournie ou est marquée [Non fourni], dis-le clairement et donne une appréciation qualitative plutôt qu’une note précise.
+Grille officielle : ${grille}. Si elle n’est pas fournie ou est marquée [Non fourni], dis-le clairement, ne prétends pas connaître les attendus et donne tout de même une estimation prudente sur 20 ou une fourchette.
 
 Examine le problème posé, la thèse, les distinctions conceptuelles, le plan, l’usage des exemples et la force de l’argument. Laisse la langue de côté.
 Interdiction d’inventer références, œuvres ou dates. Marque chaque référence « À vérifier ».
 Chaque critique s’appuie sur un passage cité de la copie.
 
-Rends : Appréciation ou note / Points forts / Points faibles / Reformulation possible de la problématique.
+Rends : Note ou fourchette justifiée / Points forts / Points faibles / Reformulation possible de la problématique.
 Réponds uniquement en Markdown brut, sans introduction ni bloc de code autour de la réponse.`;
   }
   if (role === 'langue') {
@@ -423,18 +435,27 @@ Pour chaque point : passage exact, nature de la faute, correction proposée. Ne 
 Rends une liste numérotée, puis une phrase courte sur la fluidité globale.
 Réponds uniquement en Markdown brut, sans introduction ni bloc de code autour de la réponse.`;
   }
-  return `Tu es l’arbitre. Tu reçois deux rapports de jury, un rapport de langue et les notes saisies à partir des copies.
+  const noteA = depotValeur('depot-note-a');
+  const noteB = depotValeur('depot-note-b');
+  const valeurA = noteDepot(noteA);
+  const valeurB = noteDepot(noteB);
+  const moyenne = valeurA === null || valeurB === null
+    ? '[Non disponible]'
+    : ((valeurA + valeurB) / 2).toLocaleString('fr-FR', {maximumFractionDigits: 2});
+  return `Tu es l’arbitre. Tu reçois deux rapports de jury, un rapport de langue, les notes saisies et la moyenne calculée localement.
 
-Note A : ${depotRemplacer(depotValeur('depot-note-a'))}
-Note B : ${depotRemplacer(depotValeur('depot-note-b'))}
+Note A : ${depotRemplacer(noteA)}
+Note B : ${depotRemplacer(noteB)}
+Moyenne calculée localement : ${moyenne}
 Rapport A : ${depotRemplacer(depotValeur('depot-rapport-a'))}
 Rapport B : ${depotRemplacer(depotValeur('depot-rapport-b'))}
 Rapport Langue : ${depotRemplacer(depotValeur('depot-rapport-langue'))}
 
-Si les deux jurys s’accordent à moins de 2 points, confirme en une ligne la moyenne calculée à partir des notes A et B.
-Sinon, donne une fourchette et justifie la divergence en citant les passages contradictoires.
+Si une note manque, signale-le et fais la synthèse des rapports disponibles sans reconstituer la note manquante ni proposer de moyenne.
+Si les deux évaluations sont disponibles et qu’au moins un jury propose une fourchette, propose une fourchette étayée par les rapports.
+Pour deux notes numériques, confirme la moyenne locale si leur écart est inférieur à 2 points. Si cet écart atteint ou dépasse 2 points, propose une fourchette et justifie-la à partir des passages pertinents des rapports.
 N’invente aucune référence. Ne refais pas la correction complète.
-Rédige enfin une synthèse finale en 5 lignes maximum à partir des trois rapports, avec les points à corriger en priorité.
+Rédige enfin une synthèse finale en 5 lignes maximum à partir des rapports disponibles, avec les points à corriger en priorité.
 Réponds uniquement en Markdown brut, sans introduction ni bloc de code autour de la réponse.`;
 }
 

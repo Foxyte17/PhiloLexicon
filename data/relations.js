@@ -106,7 +106,8 @@ const relations = {
     "montaigne",
     "hume"
   ],
-  "montaigne": ["sextus-empiricus"],
+  "montaigne": ["sextus-empiricus", "la-boetie"],
+  "la-boetie": ["montaigne"],
   "zenon-kition": [
     "cleanthe"
   ],
@@ -131,6 +132,7 @@ const relations = {
 
 // Chaque note qualifie le lien dans les deux sens.
 const precisionsRelations = [
+  [["la-boetie","montaigne"],"Le <em>Discours</em> fait connaître à Montaigne le nom de son futur ami. Dans les <em>Essais</em>, il publie les sonnets à la place qu’il lui avait réservée.","Montaigne, <em>Essais</em>, I, 28, « De l’amitié »","https://fr.wikisource.org/wiki/Essais/Livre_I/Chapitre_28"],
   [["avicenne","al-ghazali"],"Avicenne meurt en 1037. Né vers 1058, Al-Ghazālī étudie ses écrits. Dans le <em>Miʿyār al-ʿilm</em>, il puise notamment dans le traité des définitions d’Avicenne pour exposer la logique à des lecteurs formés au droit et à la théologie.","Jules Janssens, étude des sources du Miʿyār al-ʿilm, p. 39-66 (Cairn)","https://www.cairn.info/load_pdf.php?ID_ARTICLE=AHDLM_069_0039&download=1#page=2"],
   [["lu-jiuyuan","zhu-xi"],"Débat sur la conduite de l’étude au lac des Oies en 1175. Leur controverse sur le <em>taiji</em> se développe plus tard par lettres.","Guillaume Dutournier, « Controverse et identité lettrée », p. LXX-LXXI et CVII-CX","https://www.academia.edu/35363728/Dutournier2012_Controverse_et_identite_lettre_e_Zhu_Xi_et_Lu_Jiuyuan_pdf"],
   [["albert-le-grand","thomas"],"Thomas suit Albert de Paris à Cologne en 1248 et y reçoit son enseignement au sein du centre d’études dominicain.","Fernand Van Steenberghen, p. 15 (Persée)","https://www.persee.fr/doc/barb_0001-4133_1966_num_52_1_54703"],
