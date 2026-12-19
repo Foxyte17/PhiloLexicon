@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 2,
   "dates": "IIᵉ ou IIIᵉ siècle apr. J.-C. (datation incertaine)",
-  "concepts": [],
+  "concepts": ["suspension-du-jugement", "ataraxie", "equipollence"],
   "ecole": "scepticisme",
   "ecoles": ["empirisme"],
   "rubriques": {

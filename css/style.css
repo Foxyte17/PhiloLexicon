@@ -37,15 +37,14 @@ main{padding:clamp(2rem,4vw,4rem) 0 4rem;outline:none}
 .occident{--couleur:var(--ouest)}.arabe{--couleur:var(--arabe)}.hebraique{--couleur:var(--hebreu)}.inde{--couleur:var(--inde)}.chine{--couleur:var(--chine)}
 .frise{border-top:2px solid var(--encre);border-bottom:1px solid var(--bord);padding-top:.65rem}
 .frise-bandes{--marge-frise:1.1rem;position:relative;border-inline-start:2px solid var(--ligne);margin-inline-start:.35rem;padding-inline-start:var(--marge-frise)}
-.frise-bandes:has(.heritage-atomiste){--marge-frise:2.15rem}
-.heritage-atomiste{--coude:.75rem;position:absolute;inset:0;color:var(--vert-atomisme);pointer-events:none;visibility:hidden}
+.frise-bandes:has(.lignes-heritage){--marge-frise:1.55rem}
 .heritage-stoicien{--coude:.18rem;position:absolute;inset:0;pointer-events:none;visibility:hidden}
-:is(.heritage-atomiste,.heritage-stoicien).tracee{visibility:visible}
-:is(.heritage-atomiste,.heritage-stoicien) i{position:absolute;left:var(--coude)}
-:is(.heritage-atomiste,.heritage-stoicien) i:first-child{top:var(--depart-y);width:calc(var(--depart-x) - var(--coude));border-top:2px solid}
-:is(.heritage-atomiste,.heritage-stoicien) i:nth-child(2){top:var(--depart-y);height:calc(var(--arrivee-y) - var(--depart-y));border-left:2px solid}
-:is(.heritage-atomiste,.heritage-stoicien) i:last-child{top:var(--arrivee-y);width:calc(var(--arrivee-x) - var(--coude));border-top:2px solid}
-:is(.heritage-atomiste,.heritage-stoicien) i:last-child::after{content:'';position:absolute;right:0;top:-4px;width:6px;height:6px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
+.heritage-stoicien.tracee{visibility:visible}
+.heritage-stoicien i{position:absolute;inset-inline-start:var(--coude)}
+.heritage-stoicien i:first-child{top:var(--depart-y);width:calc(var(--depart-x) - var(--coude));border-top:2px solid}
+.heritage-stoicien i:nth-child(2){top:var(--depart-y);height:calc(var(--arrivee-y) - var(--depart-y));border-left:2px solid}
+.heritage-stoicien i:last-child{top:var(--arrivee-y);width:calc(var(--arrivee-x) - var(--coude));border-top:2px solid}
+.heritage-stoicien i:last-child::after{content:'';position:absolute;inset-inline-end:0;top:-4px;width:6px;height:6px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
 .frise-periode{position:relative;padding:.85rem 0 1.15rem}
 .frise-periode+.frise-periode{border-top:1px solid var(--ligne)}
 .frise-periode::before{content:'';position:absolute;inset-inline-start:calc(-.37rem - var(--marge-frise));top:1.32rem;width:.62rem;height:.62rem;border-radius:50%;background:var(--muted)}
@@ -64,18 +63,54 @@ main{padding:clamp(2rem,4vw,4rem) 0 4rem;outline:none}
 .ecole{display:inline-grid;grid-template-columns:minmax(0,1fr);gap:.3rem;max-width:100%;border:1px dashed var(--bord);border-radius:.5rem;padding:.45rem .55rem .3rem}
 .ecole>.nom-ecole{font-size:.72rem;font-weight:700;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);overflow-wrap:anywhere}
 .ecole.imbriquee{padding:.3rem .4rem;gap:.2rem;border-style:solid;background:color-mix(in srgb,var(--couleur) 5%,transparent)}
-.metro{width:100%;min-width:0;position:relative;padding-inline-start:.85rem}
+:root{--jaune-liberalisme:#f2c230;--texte-liberalisme:#735500;--rouge-socialisme:#e86b60;--texte-socialisme:#a2322a;--rouge-communisme:#b51f3e;--texte-communisme:#a31836}
+:root[data-theme=sombre]{--jaune-liberalisme:#f2cf54;--texte-liberalisme:#f2cf54;--rouge-socialisme:#ff9488;--texte-socialisme:#ff9488;--rouge-communisme:#ef5278;--texte-communisme:#ff7f9d}
+.frise .ecole.liberalisme{border-color:var(--jaune-liberalisme);border-style:solid;background:color-mix(in srgb,var(--jaune-liberalisme) 12%,var(--carte))}
+.frise .ecole.socialisme{border-color:var(--rouge-socialisme);border-style:solid;background:color-mix(in srgb,var(--rouge-socialisme) 9%,var(--carte))}
+.frise .ecole.communisme,.frise .ecole.maoisme{border-color:var(--rouge-communisme);border-style:solid;background:color-mix(in srgb,var(--rouge-communisme) 9%,var(--carte))}
+.frise .ecole.liberalisme>.nom-ecole,.courant-liberalisme{color:var(--texte-liberalisme)}
+.frise .ecole.socialisme>.nom-ecole,.courant-socialisme{color:var(--texte-socialisme)}
+.frise .ecole.communisme>.nom-ecole,.frise .ecole.maoisme>.nom-ecole,.courant-communisme,.courant-maoisme{color:var(--texte-communisme)}
+.frise .nom-ecole :is(.courant-liberalisme,.courant-socialisme,.courant-communisme,.courant-maoisme){display:inline-block;padding:.12rem .35rem;border-radius:.2rem;background:var(--carte);border-bottom:3px solid}
+.frise .nom-ecole .courant-liberalisme{border-color:var(--jaune-liberalisme)}
+.frise .nom-ecole .courant-socialisme{border-color:var(--rouge-socialisme)}
+.frise .nom-ecole .courant-communisme,.frise .nom-ecole .courant-maoisme{border-color:var(--rouge-communisme)}
+.frise .point[data-courants~="liberalisme"]{--couleur:var(--jaune-liberalisme)}
+.frise .point[data-courants~="socialisme"]{--couleur:var(--rouge-socialisme)}
+.frise .point[data-courants~="communisme"],.frise .point[data-courants~="maoisme"]{--couleur:var(--rouge-communisme)}
+.frise .point[data-courants~="socialisme"][data-courants~="communisme"] .disque{background:linear-gradient(90deg,var(--rouge-socialisme) 50%,var(--rouge-communisme) 50%)}
+.metro{width:100%;min-width:0;position:relative;padding-inline:.58rem}
+.metro-periode:has([data-atomisme-arrivee]) h4{padding-bottom:.45rem}
+:root{--trait-aristotelicien:#805017}
+:root[data-theme=sombre]{--trait-aristotelicien:#efbe77}
 .heritage-stoicien{color:var(--trait-stoicien)}
 :root{--trait-stoicien:#a64b19}
 :root[data-theme=sombre]{--trait-stoicien:#ffaf72}
-.metro .platonisme{--couleur:#7944aa}.metro .scepticisme{--couleur:#596274}
+:root{--trait-platonicien:#7944aa}
+:root[data-theme=sombre]{--trait-platonicien:#cc9af4}
+[data-socrate],[data-platonisme-depart],[data-aristote],[data-platonisme-arrivee],[data-thomas-arrivee]{width:fit-content;max-width:100%}
+.lignes-heritage{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.lignes-heritage>path{fill:none;stroke-width:1.5;stroke-linejoin:round}
+.trait-atomiste{stroke:var(--vert-atomisme)}
+.trait-platonicien{stroke:var(--trait-platonicien)}
+.trait-aristotelicien{stroke:var(--trait-aristotelicien)}
+.trait-sceptique{stroke:var(--trait-sceptique)}
+.modernite :is(.ecole.empirisme,.ecole.imbriquee):has([data-scepticisme-arrivee]),.renaissance .ecole.scepticisme:has([data-scepticisme-montaigne]){order:-1}
+:root{--trait-sceptique:#596274}
+:root[data-theme=sombre]{--trait-sceptique:#aeb9cd}
+.trait-dialogue{stroke:var(--muted);stroke-dasharray:3 3}
+.trait-legende{color:var(--muted)}
+@media(max-width:42rem){.moyen-age .frise-branche.occident>.points{display:grid;justify-items:start}}
+.ecole:has(>[data-augustin-arrivee],>[data-thomas-arrivee],>[data-aristotelisme-arabe-arrivee]){padding-top:.75rem}
+.metro .platonisme{--couleur:var(--trait-platonicien)}
+.metro [data-platonisme-depart] .point{color:var(--trait-platonicien)}
+.metro .scepticisme{--couleur:#596274}
 :root{--vert-atomisme:#18765d}
 :root[data-theme=sombre]{--vert-atomisme:#70d3b1}
 .frise .ecole.atomistes:has(>[data-atomisme-depart]){border-color:var(--vert-atomisme)}
-.frise [data-atomisme-depart],.legende .fleche-atomiste{color:var(--vert-atomisme)}
+.frise [data-atomisme-depart]{color:var(--vert-atomisme)}
 .frise .ecole.atomistes:has(>[data-atomisme-depart]) .point,.metro .epicurisme{--couleur:var(--vert-atomisme)}
 .metro .stoicisme,.metro .stoicisme .point{--couleur:var(--trait-stoicien)}
-:root[data-theme=sombre] .metro .platonisme{--couleur:#cc9af4}
 :root[data-theme=sombre] .metro .scepticisme{--couleur:#aeb9cd}
 .metro .auteurs-romains{--couleur:var(--muted)}
 .metro-periode+.metro-periode{border-top:1px solid var(--ligne);margin-top:.75rem;padding-top:.65rem}
@@ -92,11 +127,45 @@ main{padding:clamp(2rem,4vw,4rem) 0 4rem;outline:none}
 .metro-ligne .point .disque{display:none}
 .metro-ligne small{color:var(--muted);font-size:.76rem}
 .metro-ligne.auteurs-romains ul{border-color:transparent}
-.ecole.continuite{gap:.4rem;width:min(100%,19rem)}
-.frise .continuite.bouddhisme,.frise .continuite.bouddhisme .point{--couleur:var(--bleu)}
-.etape-courant{display:grid;gap:.2rem;padding:.35rem .45rem;border-inline-start:2px solid var(--couleur);background:color-mix(in srgb,var(--couleur) 6%,var(--papier));font-size:.83rem;overflow-wrap:anywhere}
-.etape-courant>strong{color:var(--encre)}
-.etape-courant>.points+.points,.etape-courant>.points+span{margin-top:.15rem}
+.chine .confucianisme{--ton-chinois:#99342e}
+:root[data-theme=sombre] .chine .confucianisme{--ton-chinois:#ff9e92}
+.chine .naturalistes{--ton-chinois:#835027}
+:root[data-theme=sombre] .chine .naturalistes{--ton-chinois:#edb480}
+.chine .legisme{--ton-chinois:#8b354b}
+:root[data-theme=sombre] .chine .legisme{--ton-chinois:#fa94ac}
+.chine .taoisme{--ton-chinois:#a14523}
+:root[data-theme=sombre] .chine .taoisme{--ton-chinois:#ffa47a}
+.chine .mohisme{--ton-chinois:#87415c}
+:root[data-theme=sombre] .chine .mohisme{--ton-chinois:#efa1bc}
+.chine .ecole-des-noms{--ton-chinois:#814365}
+:root[data-theme=sombre] .chine .ecole-des-noms{--ton-chinois:#e9a6d3}
+.chine .neoconfucianisme{--ton-chinois:#9b304a}
+:root[data-theme=sombre] .chine .neoconfucianisme{--ton-chinois:#ff91ad}
+.chine .maoisme{--ton-chinois:var(--texte-communisme)}
+.lignes-asie{width:100%;gap:.45rem .8rem}
+.chine .lignes-asie .metro-ligne{--couleur:var(--ton-chinois)}
+.inde .lignes-asie .metro-ligne{--couleur:var(--inde)}
+.inde .lignes-asie .bouddhisme{--couleur:var(--bleu)}
+.inde .lignes-asie .samkhya{--couleur:#006e66}
+:root[data-theme=sombre] .inde .lignes-asie .samkhya{--couleur:#73ddd1}
+.inde .lignes-asie .yoga{--couleur:#356a38}
+:root[data-theme=sombre] .inde .lignes-asie .yoga{--couleur:#a9dc9e}
+.inde .lignes-asie .nyaya{--couleur:#245c87}
+:root[data-theme=sombre] .inde .lignes-asie .nyaya{--couleur:#91caee}
+.inde .lignes-asie .vaisheshika{--couleur:#514f91}
+:root[data-theme=sombre] .inde .lignes-asie .vaisheshika{--couleur:#bdb9f1}
+.inde .lignes-asie .mimamsa{--couleur:#785420}
+:root[data-theme=sombre] .inde .lignes-asie .mimamsa{--couleur:#e9c389}
+.inde .lignes-asie .vedanta{--couleur:#794363}
+:root[data-theme=sombre] .inde .lignes-asie .vedanta{--couleur:#e7afd3}
+.inde .lignes-asie .jainisme{--couleur:#216552}
+:root[data-theme=sombre] .inde .lignes-asie .jainisme{--couleur:#94d6b2}
+.inde .lignes-asie .materialisme-indien{--couleur:#625543}
+:root[data-theme=sombre] .inde .lignes-asie .materialisme-indien{--couleur:#ddc3a2}
+.inde .lignes-asie .artha{--couleur:#94441f}
+:root[data-theme=sombre] .inde .lignes-asie .artha{--couleur:#ffae84}
+.lignes-asie .origine-courant{display:block;margin-bottom:.25rem}
+.lignes-asie .reprise-asie{position:absolute;inset-inline-start:-1.08rem;top:-.74em;background:var(--carte);color:var(--couleur);font-size:.8rem;line-height:1}
 .fleche-courant{color:var(--couleur,var(--muted));font:700 1.1rem/1 Arial,sans-serif;text-align:center}
 .legende .fleche-courant{min-width:1.25rem;margin-inline-start:.45rem}
 .retour{display:inline-block;font-size:.91rem}.retour+h1,.etiquettes{margin-top:1.3rem}
@@ -234,3 +303,27 @@ summary{cursor:pointer}summary:focus-visible{outline:2px solid var(--bleu);outli
 .grille-textes-bac li{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.25rem;padding:.65rem .75rem;border:1px solid var(--ligne);border-radius:.35rem;background:var(--carte);min-width:0;overflow-wrap:anywhere}
 .grille-textes-bac li>a{margin-top:auto;padding-top:.25rem}
 @media(max-width:780px){.programme-bac{grid-template-columns:1fr}}
+
+.liste-relations{padding-inline-start:1.2rem}
+.precision-relation{font-size:.82rem;margin:.25rem 0}
+
+.editeur-local{max-width:52rem;margin:1rem 0;padding:.75rem 1rem;border:1px solid var(--ligne);border-radius:.5rem;background:var(--carte)}
+.editeur-local summary{cursor:pointer;font-weight:650}
+.editeur-local form,.champ-edition{display:grid;gap:.55rem;margin:.75rem 0}
+.editeur-local input:not([type=checkbox]){display:block;width:100%;padding:.4rem;border:1px solid var(--bord);border-radius:.3rem;background:var(--papier)}
+.texte-edition{min-height:6rem;padding:.7rem;border:1px solid var(--bord);border-radius:.3rem;overflow-wrap:anywhere;overflow:auto;background:var(--papier)}
+.texte-edition:focus-visible{outline:2px solid var(--bleu)}
+.choix-edition{min-width:0;margin:.35rem 0;border:1px solid var(--ligne)}
+.liste-choix-edition{max-height:12rem;overflow:auto;margin-top:.5rem}
+.option-edition:not([hidden]){display:block}
+.option-edition{padding:.2rem 0}
+.outils-edition{display:flex;flex-wrap:wrap;gap:.65rem;align-items:start}
+.editeur-local button{justify-self:start;padding:.4rem .65rem;border:1px solid var(--bord);border-radius:.35rem;background:var(--papier)}
+.editeur-local button[type=submit]{background:var(--bleu);color:var(--carte);border-color:var(--bleu)}
+[data-resultat-edition]:empty{display:none}
+
+.sources-marx{font-size:.82rem;margin:.35rem 0 1rem;overflow-wrap:anywhere}
+.sources-marx summary{cursor:pointer;color:var(--muted)}
+.sources-marx p{margin:.4rem 0;line-height:1.55}
+.citation-marx{margin:.8rem 0 1.2rem;padding:.6rem .85rem;border-inline-start:3px solid var(--bleu);background:var(--papier)}
+.citation-marx p{margin:0}

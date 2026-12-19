@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 3,
   "dates": "vers 443 - après 399 av. J.-C.",
-  "concepts": [],
+  "concepts": ["nature-et-convention"],
   "ecole": "sophistes",
   "ecoles": [],
   "sources": [

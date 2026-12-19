@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 2,
   "dates": "entre 355 et 370 - 415",
-  "concepts": [],
+  "concepts": ["neoplatonisme"],
   "ecole": "neoplatonisme",
   "ecoles": [],
   "f": true,

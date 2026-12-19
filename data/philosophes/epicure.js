@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 2,
   "dates": "341 - 270 av. J.-C.",
-  "concepts": [],
+  "concepts": ["atomisme", "vide-atomiste", "ataraxie", "plaisir"],
   "ecole": "epicurisme",
   "ecoles": ["atomistes","materialisme"],
   "rubriques": {

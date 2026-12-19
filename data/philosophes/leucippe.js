@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 3,
   "dates": "Ve siècle av. J.-C.",
-  "concepts": [],
+  "concepts": ["atomisme", "vide-atomiste"],
   "ecole": "atomistes",
   "ecoles": ["materialisme"],
   "sources": [

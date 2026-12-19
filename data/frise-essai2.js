@@ -1,0 +1,1 @@
+const friseEssaiEnregistree = ["rousseau","sartre"];

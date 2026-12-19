@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 3,
   "dates": "vers 585 - vers 525 av. J.-C.",
-  "concepts": [],
+  "concepts": ["principe", "apeiron"],
   "ecole": "milesiens",
   "ecoles": [],
   "sources": [

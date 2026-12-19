@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 1,
   "dates": "vers 204/205 - 270 apr. J.-C.",
-  "concepts": [],
+  "concepts": ["hypostase", "un-plotin", "contemplation", "neoplatonisme"],
   "ecole": "neoplatonisme",
   "ecoles": [],
   "rubriques": {

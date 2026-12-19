@@ -13,7 +13,13 @@ philosophes.push({
     "savoir",
     "hypothese",
     "idee-forme",
-    "dialectique"
+    "dialectique",
+    "opinion",
+    "reminiscence",
+    "khora",
+    "rhetorique",
+    "persuader",
+    "metempsycose"
   ],
   "ecole": "platonisme",
   "ecoles": [

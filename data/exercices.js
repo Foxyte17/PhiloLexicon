@@ -334,3 +334,31 @@ const rapportsArchives = {
     }
   }
 };
+
+// Documents d’entraînement fournis par l’utilisateur, distincts des annales officielles.
+const ressourcesMarx = {
+  "sujet": "ressources/documents/Marx/Sujet agrégation 05.10.26 + remarques + corrigé rédigé.pdf",
+  "textes": "ressources/documents/Marx/Sujets entraînement sur Marx.pdf",
+  "extraits": [
+    {
+      "titre": "Sur la question juive · Droits de l’homme et du citoyen",
+      "reference": "p. 98-99",
+      "page": 1
+    },
+    {
+      "titre": "Sur la question juive · Émancipation politique",
+      "reference": "p. 100",
+      "page": 2
+    },
+    {
+      "titre": "Manuscrits de 1844 · Le produit du travail",
+      "reference": "Cahier I, p. 118",
+      "page": 3
+    },
+    {
+      "titre": "Manuscrits de 1844 · L’activité de travail",
+      "reference": "Cahier I, p. 120-121",
+      "page": 4
+    }
+  ]
+};

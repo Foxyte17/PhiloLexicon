@@ -27,26 +27,154 @@ function filtrerIndex() {
     ? compte + (compte > 1 ? ' philosophes' : ' philosophe') : 'Aucun philosophe pour cette recherche.';
 }
 
-function tracerHeritageAtomiste() {
-  tracerHeritage('atomiste', 'atomisme', 5, 6);
-  tracerHeritage('stoicien', 'stoicisme', 3, 3);
+
+function actualiserTracesFrise() {
+  tracerHeritageStoicien();
+  tracerLignesHeritage();
 }
 
-function tracerHeritage(classe, courant, margeDepart, margeArrivee) {
-  const fleche = contenu.querySelector('.heritage-' + classe);
-  const depart = contenu.querySelector('[data-' + courant + '-depart]');
-  const arrivee = contenu.querySelector('[data-' + courant + '-arrivee]');
+function tracerLignesHeritage() {
+  const calque = contenu.querySelector('.lignes-heritage');
+  if (!calque) return;
+  const cadre = calque.getBoundingClientRect();
+  const mesurer = selecteur => contenu.querySelector(selecteur)?.getBoundingClientRect();
+  const x = valeur => Math.round(valeur - cadre.left);
+  const y = valeur => Math.round(valeur - cadre.top);
+  const milieu = rect => y(rect.top + rect.height / 2);
+  const tracer = (id, d) => calque.querySelector('[data-trace="' + id + '"]').setAttribute('d', d || '');
+  const ouest = mesurer('.antiquite .frise-branche.occident');
+  const antiquite = mesurer('.frise-periode.antiquite');
+  const avant = mesurer('.frise-periode.avant');
+  const medieval = mesurer('.frise-periode.moyen-age');
+  const ouestMedieval = mesurer('.moyen-age .frise-branche.occident');
+  const arabeMedieval = mesurer('.moyen-age .frise-branche.arabe');
+  const socrate = mesurer('[data-socrate]');
+  const sophistes = mesurer('.ecole.sophistes');
+  const platon = mesurer('[data-platonisme-depart]');
+  const neoplatonisme = mesurer('[data-platonisme-arrivee]');
+  const aristote = mesurer('[data-aristote]');
+  const augustin = mesurer('[data-augustin-arrivee]');
+  const thomas = mesurer('[data-thomas-arrivee]');
+  const aristotelismeArabe = mesurer('[data-aristotelisme-arabe-arrivee]');
+  const sectionTardive = mesurer('.metro-periode:has([data-platonisme-arrivee])');
+
+  const sextus = mesurer('[data-scepticisme-depart]');
+  const pyrrhon = mesurer('[data-scepticisme-pyrrhon]');
+  if (sextus && pyrrhon && sectionTardive) {
+    const sortie = x(pyrrhon.left) + 5;
+    const passage = y(sectionTardive.top) + 4;
+    const entree = x(sextus.right) - 5;
+    tracer('pyrrhonisme', 'M ' + sortie + ' ' + (y(pyrrhon.bottom) + 3) +
+      ' V ' + passage + ' H ' + entree + ' V ' + (y(sextus.top) - 3));
+  } else tracer('pyrrhonisme');
+
+  const hume = mesurer('[data-scepticisme-arrivee]');
+  const montaigne = mesurer('[data-scepticisme-montaigne]');
+  const couloir = 3;
+  if (montaigne && ouest && antiquite && sextus && hume) {
+    const niveau = milieu(montaigne);
+    tracer('scepticisme-montaigne', 'M ' + couloir + ' ' + niveau + ' H ' + (x(montaigne.left) - 2));
+  } else tracer('scepticisme-montaigne');
+  if (ouest && antiquite && sextus && hume) {
+    const sortie = x(sextus.right) + 12;
+    const sousCadre = y(ouest.bottom) + 4;
+    const arrivee = milieu(hume);
+    tracer('scepticisme', 'M ' + (x(sextus.right) + 3) + ' ' + milieu(sextus) +
+      ' H ' + sortie + ' V ' + sousCadre + ' H ' + couloir + ' V ' + arrivee +
+      ' H ' + (x(hume.left) - 2));
+  } else tracer('scepticisme');
+
+  const atomistes = mesurer('[data-atomisme-depart]');
+  const epicurisme = mesurer('[data-atomisme-arrivee]');
+  const ligneEpicurienne = mesurer('[data-atomisme-arrivee] + ul');
+  if (atomistes && epicurisme && ligneEpicurienne) {
+    const passage = y(epicurisme.top) - 10;
+    const entree = x(ligneEpicurienne.left) + 1;
+    tracer('atomisme', 'M ' + (x(atomistes.left) - 3) + ' ' + milieu(atomistes) +
+      ' H 17 V ' + passage + ' H ' + entree + ' V ' + (y(epicurisme.top) - 2));
+  } else tracer('atomisme');
+
+  const depart = rect => 'M ' + (x(rect.right) + 3) + ' ' + milieu(rect);
+  if (ouest && avant && antiquite && socrate && sophistes) {
+    const coude = Math.max(x(socrate.right) + 8, x(ouest.right) - 22);
+    const passage = y((avant.bottom + antiquite.top) / 2);
+    const entree = x(sophistes.left + Math.min(42, sophistes.width / 2));
+    tracer('sophistes', depart(socrate) + ' H ' + coude + ' V ' + passage +
+      ' H ' + entree + ' V ' + y(sophistes.bottom));
+  } else tracer('sophistes');
+
+  if (ouest && platon && neoplatonisme) {
+    const coude = Math.max(x(platon.right) + 8, x(ouest.right) - 9);
+    const passage = y(neoplatonisme.top) - 8;
+    const branche = x(neoplatonisme.left) - 9;
+    const tronc = depart(platon) + ' H ' + coude + ' V ' + passage + ' H ' + branche;
+    tracer('neoplatonisme', tronc + ' V ' + milieu(neoplatonisme) + ' H ' + (x(neoplatonisme.left) - 2));
+    const entreeAugustin = augustin && x(augustin.left) + 5;
+    const niveauAugustin = augustin && y(augustin.top) - 5;
+    tracer('augustin', augustin && 'M ' + coude + ' ' + passage + ' V ' + (niveauAugustin - 5) +
+      ' H ' + entreeAugustin + ' V ' + niveauAugustin);
+  } else {
+    tracer('neoplatonisme');
+    tracer('augustin');
+  }
+
+  // Les points visibles du métro sont les pseudo-éléments des stations.
+  const mesurerPointAntique = id => {
+    const station = contenu.querySelector('.antiquite .metro a[href="#' + id + '"]')?.closest('li');
+    if (!station) return null;
+    const rect = station.getBoundingClientRect();
+    const point = getComputedStyle(station, '::before');
+    return {
+      gauche: x(rect.left + parseFloat(point.left)),
+      centreY: y(rect.top + parseFloat(point.top) + parseFloat(point.borderTopWidth) + parseFloat(point.height) / 2)
+    };
+  };
+  const pointPlotin = mesurerPointAntique('plotin');
+  const pointAugustin = mesurerPointAntique('augustin');
+  if (pointPlotin && pointAugustin && sectionTardive) {
+    const sortie = pointPlotin.gauche - 6;
+    const entree = pointAugustin.gauche - 6;
+    const passage = y(sectionTardive.bottom) + 5;
+    tracer('plotin-augustin', 'M ' + pointPlotin.gauche + ' ' + pointPlotin.centreY +
+      ' H ' + sortie + ' V ' + passage + ' H ' + entree + ' V ' + pointAugustin.centreY +
+      ' H ' + (pointAugustin.gauche - 1));
+  } else tracer('plotin-augustin');
+
+
+  if (ouest && aristote && sectionTardive && neoplatonisme && medieval && ouestMedieval && arabeMedieval) {
+    const coude = Math.max(x(aristote.right) + 8, x(ouest.right) - 41);
+    const passage = y(sectionTardive.top) - 5;
+    const descente = x(neoplatonisme.left) - 23;
+    const sousTardive = y(ouestMedieval.top) - 9;
+    const coteACote = Math.abs(ouestMedieval.top - arabeMedieval.top) < 3;
+    const jonction = coteACote ? x((ouestMedieval.right + arabeMedieval.left) / 2) : x(ouestMedieval.right) - 9;
+    const tronc = depart(aristote) + ' H ' + coude + ' V ' + passage + ' H ' + descente +
+      ' V ' + sousTardive + ' H ' + jonction;
+    tracer('thomas', thomas && tronc + ' V ' + milieu(thomas) + ' H ' + (x(thomas.right) + 2));
+    const niveauArabe = milieu(aristotelismeArabe || arabeMedieval);
+    tracer('aristotelisme-arabe', aristotelismeArabe && (coteACote
+      ? 'M ' + jonction + ' ' + sousTardive + ' V ' + niveauArabe + ' H ' + (x(aristotelismeArabe.left) - 2)
+      : 'M ' + jonction + ' ' + sousTardive + ' V ' + (y(arabeMedieval.top) - 4) + ' H 12 V ' +
+        niveauArabe + ' H ' + (x(aristotelismeArabe.left) - 2)));
+  } else {
+    tracer('thomas');
+    tracer('aristotelisme-arabe');
+  }
+}
+
+function tracerHeritageStoicien() {
+  const fleche = contenu.querySelector('.heritage-stoicien');
+  const depart = contenu.querySelector('[data-stoicisme-depart]');
+  const arrivee = contenu.querySelector('[data-stoicisme-arrivee]');
   if (!fleche || !depart || !arrivee) return;
 
   const origine = fleche.getBoundingClientRect();
   const de = depart.getBoundingClientRect();
   const vers = arrivee.getBoundingClientRect();
-  const yDepart = de.top + de.height / 2 - origine.top;
-  const yArrivee = vers.top + vers.height / 2 - origine.top;
-  fleche.style.setProperty('--depart-x', de.left - origine.left - margeDepart + 'px');
-  fleche.style.setProperty('--arrivee-x', vers.left - origine.left - margeArrivee + 'px');
-  fleche.style.setProperty('--depart-y', yDepart + 'px');
-  fleche.style.setProperty('--arrivee-y', yArrivee + 'px');
+  fleche.style.setProperty('--depart-x', de.left - origine.left - 3 + 'px');
+  fleche.style.setProperty('--arrivee-x', vers.left - origine.left - 3 + 'px');
+  fleche.style.setProperty('--depart-y', de.top + de.height / 2 - origine.top + 'px');
+  fleche.style.setProperty('--arrivee-y', vers.top + vers.height / 2 - origine.top + 'px');
   fleche.classList.add('tracee');
 }
 
@@ -165,7 +293,7 @@ function afficher(deplacement) {
     } else if (page === 'suivi') {
     contenu.innerHTML = suivi();
   } else if (['lexique','courants'].includes(page)) {
-    const termes = page === 'lexique' ? lexique : courants;
+    const termes = page === 'lexique' ? termesLexique() : courants;
     const mot = Object.hasOwn(termes, section) ? section : '';
     const lettre = page === 'lexique' && section === 'lettre' && /^[A-Z]$/.test(sousSection) ? sousSection : '';
     contenu.innerHTML = repertoire(page, mot, lettre);
@@ -174,7 +302,7 @@ function afficher(deplacement) {
     contenu.innerHTML = article ? article.rendre() : visualisation();
     if (article) article.initialiser();
   } else if (page === 'exercices') {
-    const segment = ['bac','agregation'].includes(section) ? section : 'capes';
+    const segment = ['bac','agregation','corpus'].includes(section) ? section : 'capes';
     let selection = 'agregation';
     if (segment === 'bac') selection = Object.hasOwn(voiesBac, sousSection) ? sousSection : 'generale';
     if (segment === 'capes') selection = sousSection === '3' ? '3' : '5';
@@ -188,7 +316,7 @@ function afficher(deplacement) {
   } else {
     onglet = 'frise';
     contenu.innerHTML = frise();
-    tracerHeritageAtomiste();
+    actualiserTracesFrise();
   }
   for (const lien of document.querySelectorAll('header nav a')) {
     if (lien.hash === '#' + onglet) lien.setAttribute('aria-current','page');
@@ -209,7 +337,7 @@ contenu.addEventListener('click', event => {
   if (event.target.id !== 'femmes') return;
   femmesUniquement = !femmesUniquement;
   contenu.innerHTML = frise();
-  tracerHeritageAtomiste();
+  actualiserTracesFrise();
   document.getElementById('femmes').focus({preventScroll:true});
 });
 contenu.addEventListener('input', event => {
@@ -227,11 +355,119 @@ contenu.addEventListener('change', event => {
   if (event.target.id === 'notion-bac') location.hash = 'notion/' + event.target.dataset.voie + '/' + event.target.value;
   if (event.target.id === 'periode') location.hash = 'philosophes' + (event.target.value ? '/' + event.target.value : '');
 });
+
+function messageEdition(message) {
+  const etat = contenu.querySelector('[data-resultat-edition]');
+  if (etat) etat.textContent = message;
+}
+
+function telechargerModifications() {
+  const blob = new Blob([JSON.stringify(modifications, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const lien = document.createElement('a');
+  lien.href = url;
+  lien.download = 'philolexicon-modifications.json';
+  lien.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+contenu.addEventListener('click', event => {
+  const bouton = event.target.closest('[data-action-edition]');
+  if (!bouton) return;
+  if (bouton.dataset.actionEdition === 'exporter') telechargerModifications();
+  if (bouton.dataset.actionEdition === 'rubrique') {
+    const groupe = bouton.form.querySelector('[data-rubriques-edition]');
+    groupe.insertAdjacentHTML('beforeend', zoneEdition('', '', true));
+    groupe.lastElementChild.querySelector('input').focus();
+  }
+});
+
+contenu.addEventListener('input', event => {
+  if (!event.target.matches('[data-filtre-edition]')) return;
+  const recherche = normaliser(event.target.value.trim());
+  for (const option of event.target.closest('fieldset').querySelectorAll('.option-edition')) {
+    option.hidden = !normaliser(option.textContent).includes(recherche);
+  }
+});
+
+contenu.addEventListener('submit', event => {
+  const formulaire = event.target;
+  const type = formulaire.dataset.formulaireEdition;
+  if (!type) return;
+  event.preventDefault();
+  try {
+    if (erreurLectureEdition) throw new Error(erreurLectureEdition);
+    const champs = new FormData(formulaire);
+    const prochain = structuredClone(modifications);
+    let id = formulaire.dataset.id;
+    if (type === 'fiche') {
+      const rubriques = new Map();
+      for (const champ of formulaire.querySelectorAll('[data-titre-rubrique]')) {
+        const titre = champ.value.trim();
+        if (!titre || rubriques.has(titre)) throw new Error('Donne un titre différent à chaque rubrique.');
+        rubriques.set(titre, champ.closest('.champ-edition').querySelector('[data-texte-edition]').innerHTML);
+      }
+      prochain.fiches[id] = {rubriques:Object.fromEntries(rubriques), concepts:champs.getAll('concepts')};
+      const avant = relationsFiche(id);
+      const apres = champs.getAll('relations');
+      prochain.relations[id] = apres;
+      for (const autre of new Set([...avant, ...apres])) {
+        const reciproques = relationsFiche(autre);
+        const veutRelation = apres.includes(autre);
+        if (veutRelation !== reciproques.includes(id)) {
+          prochain.relations[autre] = veutRelation ? [...reciproques,id] : reciproques.filter(k => k !== id);
+        }
+      }
+    } else if (type === 'courant') {
+      const titre = String(champs.get('titre') || '').trim();
+      const representants = champs.getAll('representants');
+      const origine = representantsCourantOrigine(id);
+      const choixParDefaut = representants.length === origine.length && origine.every(k => representants.includes(k));
+      prochain.courants[id] = {titre, reperes:formulaire.querySelector('[data-texte-edition]').innerHTML,
+        ...(!choixParDefaut ? {representants} : {})};
+    } else {
+      const titre = String(champs.get('terme') || '').trim();
+      if (!id) {
+        id = normaliser(titre).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+        if (!id || Object.hasOwn(termesLexique(),id)) throw new Error('Choisis un terme distinct des entrées déjà présentes.');
+      }
+      prochain.lexique[id] = {titre, definition:formulaire.querySelector('[data-texte-edition]').innerHTML};
+    }
+    enregistrerModifications(prochain);
+    if (type === 'lexique' && location.hash !== '#lexique/' + id) {
+      location.hash = 'lexique/' + id;
+    } else {
+      afficher(false);
+      messageEdition('Modifications enregistrées dans ce navigateur.');
+    }
+  } catch (erreur) {
+    messageEdition(erreur.name === 'QuotaExceededError' || erreur.name === 'SecurityError'
+      ? 'Le navigateur n’a pas pu enregistrer ces modifications.' : erreur.message);
+  }
+});
+
+contenu.addEventListener('change', async event => {
+  const champ = event.target;
+  if (!champ.matches('[data-import-edition]') || !champ.files.length) return;
+  const fichier = champ.files[0];
+  champ.value = '';
+  try {
+    const nouvelles = verifierModifications(JSON.parse(await fichier.text()));
+    const aDesModifications = Object.values(modifications).some(v => typeof v === 'object' && Object.keys(v).length);
+    if (aDesModifications && !confirm('Remplacer les modifications locales par celles de ce fichier ?')) return;
+    enregistrerModifications(nouvelles);
+    afficher(false);
+    messageEdition('Sauvegarde importée.');
+  } catch (erreur) {
+    messageEdition(erreur instanceof SyntaxError ? 'Ce fichier de sauvegarde est illisible.' : erreur.message);
+  }
+});
+
 document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();
   contenu.focus();
 });
 window.addEventListener('hashchange', () => afficher(true));
-new ResizeObserver(tracerHeritageAtomiste).observe(contenu);
-document.fonts?.ready.then(tracerHeritageAtomiste);
+new ResizeObserver(actualiserTracesFrise).observe(contenu);
+document.fonts?.ready.then(actualiserTracesFrise);
 afficher(false);

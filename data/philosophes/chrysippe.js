@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 2,
   "dates": "vers 280 - vers 207 av. J.-C. (À vérifier : Routledge situe la mort vers 206 av. J.-C.)",
-  "concepts": [],
+  "concepts": ["assentiment", "destin", "passion-stoicienne"],
   "ecole": "stoicisme",
   "ecoles": [],
   "rubriques": {

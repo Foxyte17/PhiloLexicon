@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 3,
   "dates": "vers 490 - vers 420 av. J.-C.",
-  "concepts": [],
+  "concepts": ["relativisme-protagoras", "persuader", "nature-et-convention"],
   "ecole": "sophistes",
   "ecoles": [],
   "sources": [

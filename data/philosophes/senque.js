@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 2,
   "dates": "vers 1 av. J.-C. - 65 apr. J.-C.",
-  "concepts": [],
+  "concepts": ["vertu", "bonheur", "colere", "clemence"],
   "ecole": "stoicisme",
   "ecoles": [],
   "rubriques": {

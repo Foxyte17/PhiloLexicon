@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 3,
   "dates": "vers 480 - vers 375 av. J.-C.",
-  "concepts": [],
+  "concepts": ["rhetorique", "persuader"],
   "ecole": "sophistes",
   "ecoles": [],
   "sources": [

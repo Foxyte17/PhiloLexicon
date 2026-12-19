@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 3,
   "dates": "vers 469 - 399 av. J.-C.",
-  "concepts": [],
+  "concepts": ["soin-de-l-ame", "savoir", "aporie"],
   "ecole": "platonisme",
   "ecoles": [],
   "rubriques": {

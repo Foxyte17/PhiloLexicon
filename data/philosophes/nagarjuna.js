@@ -7,7 +7,7 @@ philosophes.push({
   "br": "inde",
   "s": 2,
   "dates": "vers 150 - vers 250 apr. J.-C. (À vérifier)",
-  "concepts": [],
+  "concepts": ["vacuite", "coproduction-conditionnee", "deux-verites"],
   "ecole": "bouddhisme",
   "ecoles": [],
   "rubriques": {

@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 2,
   "dates": "vers 95 - vers 55 av. J.-C. (À vérifier)",
-  "concepts": [],
+  "concepts": ["atomisme", "vide-atomiste", "clinamen"],
   "ecole": "atomistes",
   "ecoles": ["materialisme","epicurisme"],
   "rubriques": {

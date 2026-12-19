@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 3,
   "dates": "vers 580 - vers 495 av. J.-C.",
-  "concepts": [],
+  "concepts": ["metempsycose", "rapports-numeriques"],
   "ecole": "pythagoriciens",
   "ecoles": [],
   "sources": [

@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 2,
   "dates": "121 - 180 apr. J.-C.",
-  "concepts": [],
+  "concepts": ["vertu", "ce-qui-depend-de-nous", "assentiment"],
   "ecole": "stoicisme",
   "ecoles": [],
   "rubriques": {

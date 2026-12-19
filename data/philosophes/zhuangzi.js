@@ -7,7 +7,7 @@ philosophes.push({
   "br": "chine",
   "s": 2,
   "dates": "actif dans la seconde moitié du IVe siècle av. J.-C.",
-  "concepts": [],
+  "concepts": ["dao", "perspective", "savoir-faire"],
   "ecole": "taoisme",
   "ecoles": [],
   "rubriques": {

@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 3,
   "dates": "vers 510 - vers 450 av. J.-C.",
-  "concepts": [],
+  "concepts": ["etre-parmenide", "opinion"],
   "ecole": "eleates",
   "ecoles": [],
   "sources": [

@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 2,
   "dates": "vers 360 - vers 270 av. J.-C. (À vérifier)",
-  "concepts": [],
+  "concepts": ["ataraxie", "suspension-du-jugement"],
   "ecole": "scepticisme",
   "ecoles": [],
   "rubriques": {

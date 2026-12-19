@@ -7,7 +7,7 @@ philosophes.push({
   "br": "inde",
   "s": 3,
   "dates": "actif vers 450 av. J.-C. (À vérifier)",
-  "concepts": [],
+  "concepts": ["dukkha", "non-soi", "nirvana", "coproduction-conditionnee"],
   "ecole": "bouddhisme",
   "ecoles": [],
   "rubriques": {

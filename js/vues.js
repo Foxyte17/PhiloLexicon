@@ -1,8 +1,9 @@
 // Les noms et les textes proviennent des fichiers de données locaux.
 function point(p) {
   const supplement = p.aussi ? ` et ${branches[p.aussi]}` : '';
-  return `<a class="point ${p.br}" href="#${p.id}" aria-label="${nom(p)}, ${branches[p.br]}${supplement}">
+  const lien = `<a class="point ${p.br}" data-courants="${[p.ecole, ...(p.ecoles || [])].filter(Boolean).join(' ')}"${p.id === 'sextus-empiricus' ? ' data-scepticisme-depart' : p.id === 'hume' ? ' data-scepticisme-arrivee' : p.id === 'pyrrhon' ? ' data-scepticisme-pyrrhon' : p.id === 'montaigne' ? ' data-scepticisme-montaigne' : ''} href="#${p.id}" aria-label="${nom(p)}, ${branches[p.br]}${supplement}">
     <i class="disque taille-${p.s} ${p.aussi ? 'double' : ''}" aria-hidden="true"></i><span>${p.n}</span></a>`;
+  return lien;
 }
 
 const ecoles = {
@@ -22,9 +23,11 @@ const ecoles = {
   materialisme: 'Matérialisme',
   existentialisme: 'Existentialisme',
   scepticisme: 'Scepticisme',
+  'academie-sceptique': 'Académie sceptique',
   cynisme: 'Cynisme',
   romantisme: 'Romantisme',
   communisme: 'Communisme',
+  maoisme: 'Maoïsme',
   socialisme: 'Socialisme',
   liberalisme: 'Libéralisme',
   libertarianisme: 'Libertarianisme',
@@ -39,8 +42,24 @@ const ecoles = {
   neoaristotelisme: 'Néoaristotélisme',
   cartesianisme: 'Cartesianisme',
   bouddhisme: 'Bouddhisme',
+  advaita: 'Advaita Vedānta',
+  visistadvaita: 'Viśiṣṭādvaita',
+  vedanta: 'Vedānta',
+  samkhya: 'Sāṃkhya',
+  yoga: 'Yoga classique',
+  nyaya: 'Nyāya',
+  vaisheshika: 'Vaiśeṣika',
+  mimamsa: 'Mīmāṃsā',
+  jainisme: 'Jaïnisme',
+  'materialisme-indien': 'Matérialisme ancien',
+  artha: 'Pensée politique (artha)',
   confucianisme: 'Confucianisme',
   taoisme: 'Taoïsme',
+  naturalistes: 'École des naturalistes (yin-yang)',
+  legisme: 'Légisme',
+  neoconfucianisme: 'Néoconfucianisme',
+  mohisme: 'Mohisme',
+  'ecole-des-noms': 'École des noms',
   thomisme: 'Thomisme',
   'theologie-rationnelle': 'Théologie rationnelle',
   'philosophie-analytique': 'Philosophie analytique',
@@ -56,6 +75,12 @@ const ecoles = {
 
 const nomEcole = cle => ecoles[cle] || cle;
 
+function attributHeritage(courant, membres, secondaire = false) {
+  if (courant === 'aristotelisme' && secondaire && membres.some(p => p.id === 'avicenne' || p.id === 'averroes')) return ' data-aristotelisme-arabe-arrivee';
+  if (courant === 'aristotelisme' && !secondaire && membres.some(p => p.id === 'thomas')) return ' data-thomas-arrivee';
+  return '';
+}
+
 function pointsEcole(cle, membres) {
   const directs = [];
   const secondaires = new Map();
@@ -66,11 +91,11 @@ function pointsEcole(cle, membres) {
       directs.push(point(p));
     } else {
       if (!secondaires.has(noms)) secondaires.set(noms, []);
-      secondaires.get(noms).push(point(p));
+      secondaires.get(noms).push(p);
     }
   }
-  const cadres = [...secondaires].sort(([a], [b]) => a.localeCompare(b, 'fr')).map(([noms, liens]) =>
-    `<span class="ecole imbriquee"><small class="nom-ecole">${noms}</small><span class="points">${liens.join('')}</span></span>`).join('');
+  const cadres = [...secondaires].sort(([a], [b]) => a.localeCompare(b, 'fr')).map(([noms, fiches]) =>
+    `<span class="ecole imbriquee"><small class="nom-ecole"${attributHeritage('aristotelisme', fiches, true)}>${[...new Set(fiches[0].ecoles || [])].filter(id => id !== cle).sort((a, b) => nomEcole(a).localeCompare(nomEcole(b), 'fr')).map(id => `<span class="courant-${id}">${nomEcole(id)}</span>`).join(' · ')}</small><span class="points">${fiches.map(point).join('')}</span></span>`).join('');
   return directs.join('') + cadres;
 }
 
@@ -86,7 +111,7 @@ function pointsCadres(liste) {
       membres.sort(parNom);
       const points = pointsEcole(cle, membres);
       const departAtomiste = cle === 'atomistes' && membres.some(p => p.id === 'leucippe');
-      return cle ? `<span class="ecole ${cle}"><small class="nom-ecole"${departAtomiste ? ' data-atomisme-depart' : ''}>${nomEcole(cle)}</small><span class="points">${points}</span></span>` : points;
+      return cle ? `<span class="ecole ${cle}"><small class="nom-ecole"${cle === 'sophistes' ? ' data-sophistes' : ''}${attributHeritage(cle, membres)}${departAtomiste ? ' data-atomisme-depart' : ''}>${nomEcole(cle)}</small><span class="points">${points}</span></span>` : points;
     }).join('');
 }
 
@@ -101,12 +126,15 @@ const stationsAntiques = [
     ['stoicisme', 'Stoïcisme ancien', [['zenon-kition'], ['cleanthe'], ['chrysippe']]],
     ['epicurisme', 'Épicurisme', [['epicure'], ['lucrece']]],
     ['scepticisme', 'Pyrrhonisme', [['pyrrhon']]],
-    ['auteurs-romains', '', [['ciceron']]]
+    ['auteurs-romains', nomEcole('academie-sceptique'), [['ciceron']]]
   ] },
   { titre: 'Époque impériale et Antiquité tardive', lignes: [
     ['stoicisme', 'Stoïcisme impérial', [['senque'], ['epictete'], ['marc-aurele']]],
     ['scepticisme', 'Pyrrhonisme', [['sextus-empiricus']]],
-    ['platonisme', 'Néoplatonisme', [['plotin'], ['hypatie']]]
+    ['platonisme', 'Néoplatonisme', [['plotin'], ['jamblique'], ['hypatie']]]
+  ] },
+  { titre: 'Christianisme de l’Antiquité tardive', lignes: [
+    ['platonisme', 'Platonisme chrétien', [['augustin']]]
   ] }
 ];
 
@@ -119,13 +147,15 @@ function ligneAntiquite(liste) {
         const p = fiches.get(id);
         if (id && !p) return '';
         if (p) ids.add(id);
-        return `<li${id === 'aristote' ? ' class="metro-bifurcation"' : ''}>
+        return `<li${id === 'aristote' ? ' class="metro-bifurcation"' : ''}${{ socrate: ' data-socrate', platon: ' data-platonisme-depart', aristote: ' data-aristote' }[id] || ''}>
           ${p ? point(p) : `<span>${repere}</span>`}
           ${detail ? `<small>${detail}</small>` : ''}</li>`;
       }).join('');
       if (!arrets) return '';
       return `<div class="metro-ligne ${courant}">${nom ? `<strong${{
         'Épicurisme': ' data-atomisme-arrivee',
+        'Néoplatonisme': ' data-platonisme-arrivee',
+        'Platonisme chrétien': ' data-augustin-arrivee',
         'Stoïcisme ancien': ' data-stoicisme-depart',
         'Stoïcisme impérial': ' data-stoicisme-arrivee'
       }[nom] || ''}>${nom}</strong>` : ''}<ul>${arrets}</ul></div>`;
@@ -133,37 +163,57 @@ function ligneAntiquite(liste) {
     if (!groupes) return '';
     return `<section class="metro-periode"><h4>${titre}</h4><div class="metro-lignes">${groupes}</div></section>`;
   }).join('');
-  return `<div class="metro" role="group" aria-label="Courants de l’Antiquité occidentale, avec la continuité du stoïcisme ancien au stoïcisme impérial">
-    <div class="heritage-stoicien" aria-hidden="true"><i></i><i></i><i></i></div>${periodes}</div>
+  return `<div class="metro" role="group" aria-label="Courants de l’Antiquité occidentale, avec les héritages du stoïcisme ancien au stoïcisme impérial et de Platon au néoplatonisme">
+    <div class="heritage-stoicien" aria-hidden="true"><i></i><i></i><i></i></div>
+    ${periodes}</div>
     ${pointsCadres(liste.filter(p => !ids.has(p.id)))}`;
 }
 
-const parcoursAntiques = [
-  { courant: 'bouddhisme', titre: 'Du bouddhisme ancien à l’École du Milieu', etapes: [
-    { titre: 'Bouddhisme ancien', ids: ['bouddha'] },
-    { titre: 'École du Milieu · Madhyamaka', ids: ['nagarjuna'] }
-  ] }
-];
+// L’ordre des noms indique le parcours de lecture. Une flèche marque les reprises doctrinales.
+const lignesAsie = {
+  chine: [
+    ["confucianisme",["confucius","mencius"],true],
+    ["mohisme",["mozi"]],
+    ["taoisme",["laozi","zhuangzi"]],
+    ["legisme",["shang-yang","han-fei"],true],
+    ["ecole-des-noms",["hui-shi"]],
+    ["naturalistes",["zou-yan"]],
+    ["neoconfucianisme",["zhu-xi"]],
+    ["neoconfucianisme",["wang-yangming"]],
+    ["maoisme",["mao"]]
+  ],
+  inde: [
+    ['bouddhisme', ['bouddha', 'nagarjuna'], true],
+    ['jainisme', ['mahavira']],
+    ['materialisme-indien', ['ajita-kesakambala']],
+    ['artha', ['kautilya']],
+    ['samkhya', ['kapila', 'ishvarakrishna'], true],
+    ['yoga', ['patanjali']],
+    ['nyaya', ['aksapada-gautama']],
+    ['vaisheshika', ['kanada']],
+    ['mimamsa', ['jaimini']],
+    ['vedanta', ['badarayana']],
+    ['vedanta', ['shankara', 'ramanuja'], false, 'badarayana']
+  ]
+};
 
-function cadresAntiques(liste) {
+function lignesAsieFrise(br, liste) {
   const disponibles = new Map(liste.map(p => [p.id, p]));
-  const regroupes = new Set();
-  const cadres = [];
-  for (const { courant, titre, etapes } of parcoursAntiques) {
-    const ids = etapes.flatMap(etape => etape.ids || []);
-    if (!ids.every(id => disponibles.has(id) && !regroupes.has(id))) continue;
-    ids.forEach(id => regroupes.add(id));
-    const contenu = etapes.map(etape => {
-      const points = (etape.ids || []).map(id => {
-        const p = disponibles.get(id);
-        return pointsEcole(p.ecole, [p]);
-      }).join('');
-      return `<div class="etape-courant"><strong>${etape.titre}</strong>
-        ${points ? `<div class="points">${points}</div>` : ''}</div>`;
-    }).join('<span class="fleche-courant" aria-hidden="true">↓</span>');
-    cadres.push(`<div class="ecole continuite ${courant}"><small class="nom-ecole">${titre}</small>${contenu}</div>`);
+  const precisions = { bouddha: 'Bouddhisme ancien', nagarjuna: 'École du Milieu', shankara: 'Advaita', ramanuja: 'Viśiṣṭādvaita' };
+  const lignes = [];
+  for (const [courant, ids, succession, origine] of lignesAsie[br]) {
+    const membres = ids.map(id => disponibles.get(id)).filter(Boolean);
+    if (!membres.length) continue;
+    const arrets = membres.map((p, index) => {
+      disponibles.delete(p.id);
+      const reprise = succession && index > 0 ? '<span class="reprise-asie" aria-label="Reprise doctrinale">↓</span>' : '';
+      const precision = precisions[p.id] ? '<small>' + precisions[p.id] + '</small>' : '';
+      return '<li>' + reprise + point(p) + precision + '</li>';
+    }).join('');
+    const source = origine ? `<small class="origine-courant">↳ <a href="#${origine}">${nom(parId[origine])}</a> · commentaires</small>` : '';
+    lignes.push(`<div class="metro-ligne ${courant}"><strong>${nomEcole(courant)}</strong>${source}<ul>${arrets}</ul></div>`);
   }
-  return cadres.join('') + pointsCadres(liste.filter(p => !regroupes.has(p.id)));
+  return '<div class="metro-lignes lignes-asie">' + lignes.join('') + '</div>' + pointsCadres([...disponibles.values()]);
 }
 
 function cartesAntiques() {
@@ -184,6 +234,24 @@ function cartesAntiques() {
     </div></details>`;
 }
 
+function lignesHeritage() {
+  return `<svg class="lignes-heritage" role="img" aria-label="Héritages de Platon et d’Aristote, reprise de Plotin par Saint Augustin, continuité de Pyrrhon à Sextus et reprise du scepticisme par Montaigne et Hume et dialogue de Socrate avec les Sophistes">
+    <defs><marker id="pointe-heritage" viewBox="0 0 7 8" refX="7" refY="4" markerWidth="7" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="context-stroke" stroke-width="1.5"/>
+    </marker></defs>
+    <path data-trace="atomisme" class="trait-atomiste" marker-end="url(#pointe-heritage)"/>
+    <path data-trace="neoplatonisme" class="trait-platonicien" marker-end="url(#pointe-heritage)"/>
+    <path data-trace="augustin" class="trait-platonicien" marker-end="url(#pointe-heritage)"/>
+    <path data-trace="plotin-augustin" class="trait-platonicien" marker-end="url(#pointe-heritage)"/>
+    <path data-trace="aristotelisme-arabe" class="trait-aristotelicien" marker-end="url(#pointe-heritage)"/>
+    <path data-trace="thomas" class="trait-aristotelicien" marker-end="url(#pointe-heritage)"/>
+    <path data-trace="pyrrhonisme" class="trait-sceptique" marker-end="url(#pointe-heritage)"/>
+    <path data-trace="scepticisme-montaigne" class="trait-sceptique" marker-end="url(#pointe-heritage)"/>
+    <path data-trace="scepticisme" class="trait-sceptique" marker-end="url(#pointe-heritage)"/>
+    <path data-trace="sophistes" class="trait-dialogue"/>
+  </svg>`;
+}
+
 function frise() {
   const bandes = Object.entries(periodes).map(([id, periode]) => {
     const fiches = philosophes.filter(p => p.periode === id && (!femmesUniquement || p.f));
@@ -191,16 +259,17 @@ function frise() {
     const cadres = Object.entries(branches).map(([br, titre]) => {
       const liste = fiches.filter(p => p.br === br);
       if (!liste.length) return '';
-      const points = id === 'antiquite' && !femmesUniquement
-        ? (br === 'occident' ? ligneAntiquite(liste) : cadresAntiques(liste))
+      const points = lignesAsie[br] ? lignesAsieFrise(br, liste)
+        : br === 'occident' && id === 'antiquite' && !femmesUniquement ? ligneAntiquite(liste)
         : pointsCadres(liste);
       return `<section class="frise-branche ${br}${liste.length >= 6 ? ' branche-dense' : ''}">
         <h3>${titre}</h3>
         <div class="points">${points}</div></section>`;
     }).join('');
-    const entete = id === 'avant' ? periode.titre : `<a href="#philosophes/${id}">${periode.titre}</a>`;
+    const entete = id === 'avant' ? 'Les présocratiques' : `<a href="#philosophes/${id}">${periode.titre}</a>`;
+    const sousTitre = id === 'avant' ? '' : `<small class="dates-periode">${periode.dates}</small>`;
     return `<section class="frise-periode ${id}"><div class="frise-entete">
-      <h2>${entete}</h2><small class="dates-periode">${periode.dates}</small></div>
+      <h2>${entete}</h2>${sousTitre}</div>
       ${id === 'antiquite' ? cartesAntiques() : ''}
       <div class="frise-branches">${cadres}</div></section>`;
   }).join('');
@@ -209,13 +278,14 @@ function frise() {
     <a class="dossier" href="#exercices"><span class="livre" aria-hidden="true"><b>Φ</b></span>
       <span><small>CAPES EXTERNE · 2026</small><strong>Rapports du jury</strong><span class="sous-dossier">Bac +5 et bac +3</span></span></a>
     </section>
-    <div class="legende"><span class="cle-point" aria-hidden="true"><i></i><i></i><i></i></span> Taille des points selon l’importance retenue dans la frise
+    <div class="legende"><span class="cle-point" aria-hidden="true"><i></i><i></i><i></i></span> Importance dans l’histoire de la philosophie
     <span class="anneau" aria-hidden="true"></span> Auteur lié à deux traditions
     <span class="fleche-courant" aria-hidden="true">↓</span> Continuité ou reprise d’un courant
-    ${femmesUniquement ? '' : '<span class="fleche-courant fleche-atomiste" aria-hidden="true">↳</span> Héritage atomiste'}</div>
+    ${femmesUniquement ? '' : '<span class="fleche-courant" aria-hidden="true">↳</span> héritage <span class="trait-legende" aria-hidden="true">-</span> dialogue'}</div>
     <section class="frise" aria-label="Philosophes par période et tradition">
-      <div class="frise-commandes"><button id="femmes" type="button" class="filtre-femmes" aria-label="Femmes uniquement" title="Femmes uniquement" aria-pressed="${femmesUniquement}">&#9792;</button></div>
-      <div class="frise-bandes">${femmesUniquement ? '' : '<div class="heritage-atomiste" aria-hidden="true"><i></i><i></i><i></i></div>'}${bandes}</div>
+      <div class="frise-commandes"><button id="femmes" type="button" class="filtre-femmes" aria-label="Femmes uniquement" title="Femmes uniquement" aria-pressed="${femmesUniquement}">&#9792;</button>
+</div>
+      <div class="frise-bandes">${femmesUniquement ? '' : lignesHeritage()}${bandes}</div>
     </section>`;
 }
 
@@ -266,41 +336,141 @@ function coursAntiques(id) {
     `<li><a href="${encodeURI(url)}" target="_blank" rel="noopener">${titre}</a></li>`).join('')}</ul>`);
 }
 
+function extraitsFiche(id) {
+  const auteur = {augustin: 'Augustin', anselme: 'Anselme', thomas: 'Thomas d’Aquin', averroes: 'Averroès'}[id];
+  if (!auteur) return '';
+  const extraits = textesBac.filter(texte => texte.a === auteur);
+  if (!extraits.length) return '';
+  const liens = extraits.map(({oeuvre, annee, voie, page, notions}) => {
+    const titre = oeuvre || notions.map(cle => notionsBac[cle]).filter(Boolean).join(', ') || 'Explication de texte';
+    return `<li><strong>${proteger(titre)}</strong> · Bac ${annee}, ${voiesBac[voie].toLowerCase()} ·
+      ${docBac(recueils.textes, 'Texte p. ' + page, page)}</li>`;
+  }).join('');
+  return rubrique('Extraits', '<ul class="cours-antiques">' + liens + '</ul>');
+}
+
+
+function outilsSauvegarde() {
+  return `<div class="outils-edition">
+    <button type="button" data-action-edition="exporter">Exporter mes modifications</button>
+    <label class="import-edition">Importer une sauvegarde <input type="file" data-import-edition accept=".json,application/json"></label>
+  </div>`;
+}
+
+function choixEdition(titre, nomChamp, choix, selection) {
+  const coches = new Set(selection);
+  const tries = [...choix].sort((a,b) => Number(coches.has(b[0])) - Number(coches.has(a[0])) || a[1].localeCompare(b[1], 'fr'));
+  return `<fieldset class="choix-edition"><legend>${titre}</legend>
+    <label>Rechercher <input type="search" data-filtre-edition></label>
+    <div class="liste-choix-edition">${tries.map(([id, libelle]) =>
+      `<label class="option-edition"><input type="checkbox" name="${nomChamp}" value="${id}" ${coches.has(id)?'checked':''}> ${proteger(libelle)}</label>`).join('')}</div>
+  </fieldset>`;
+}
+
+function zoneEdition(titre, html, rubrique = false) {
+  const libelle = rubrique
+    ? `<label>Titre de la rubrique <input data-titre-rubrique value="${proteger(titre).replaceAll('"','&quot;')}" required></label>`
+    : `<span>${proteger(titre)}</span>`;
+  return `<div class="champ-edition">${libelle}
+    <div class="texte-edition" role="textbox" aria-label="${proteger(titre).replaceAll('"','&quot;')}" aria-multiline="true"
+      contenteditable="true" data-texte-edition>${html}</div></div>`;
+}
+
+function editeurFiche(p) {
+  const auteurs = philosophes.filter(a => a.id !== p.id).map(a => [a.id, nom(a)]);
+  return `<details class="editeur-local"><summary>Modifier la fiche</summary>
+    <form data-formulaire-edition="fiche" data-id="${p.id}">
+      <div data-rubriques-edition>${Object.entries(rubriquesFiche(p)).map(([titre, html]) => zoneEdition(titre, html, true)).join('')}</div>
+      <button type="button" data-action-edition="rubrique">Ajouter une rubrique</button>
+      ${choixEdition('Relations', 'relations', auteurs, relationsFiche(p.id))}
+      ${choixEdition('Concepts du lexique', 'concepts', Object.entries(termesLexique()), conceptsFiche(p))}
+      <button type="submit">Enregistrer la fiche</button>
+    </form>${outilsSauvegarde()}</details>
+    <p data-resultat-edition role="status">${erreurLectureEdition}</p>`;
+}
+
+function editeurLexique(id, titre = '') {
+  return `<details class="editeur-local"><summary>${id ? 'Modifier cette entrée' : 'Ajouter une entrée au lexique'}</summary>
+    <form data-formulaire-edition="lexique" data-id="${id}">
+      <label>Terme <input name="terme" required value="${proteger(titre).replaceAll('"','&quot;')}"></label>
+      ${zoneEdition('Définition', id ? definitionLexique(id) : '')}
+      <button type="submit">Enregistrer l’entrée</button>
+    </form>${outilsSauvegarde()}</details>
+    <p data-resultat-edition role="status">${erreurLectureEdition}</p>`;
+}
+
+function entrainementMarx() {
+  const sujet = encodeURI(ressourcesMarx.sujet);
+  const textes = encodeURI(ressourcesMarx.textes);
+  return rubrique('Marx · Entraînement à l’agrégation', `<p>Documents de préparation fournis, distincts des annales officielles.</p>
+    <p><strong>Introduction à la critique de la philosophie hégélienne du droit</strong> ·
+      ${docBac(sujet, 'Sujet du 5 octobre 2026', 1)} ·
+      ${docBac(sujet, 'Corrigé rédigé', 4)} ·
+      ${docBac(sujet, 'Remarques de méthode', 2)}</p>
+    <ul class="cours-antiques">${ressourcesMarx.extraits.map(({titre, reference, page}) =>
+      `<li>${docBac(textes, proteger(titre), page)} · ${proteger(reference)}</li>`).join('')}</ul>`);
+}
+
 function fiche(p) {
-  const concepts = p.concepts.map(k => retour('lexique/' + k, lexique[k])).join(' ');
-  const liens = (relations[p.id] || []).map(k => retour(k, nom(parId[k]))).join(' · ');
+  const concepts = conceptsFiche(p).map(k => retour('lexique/' + k, proteger(termesLexique()[k] || k))).join(' ');
+  const liens = relationsFiche(p.id).map(k => {
+    const lien = retour(k, nom(parId[k]));
+    const note = precisionsRelations.find(([ids]) => ids.includes(p.id) && ids.includes(k));
+    if (!note) return '<li>' + lien + '</li>';
+    const [, texte, titre, url] = note;
+    return '<li>' + lien + '<details class="precision-relation"><summary>Nature du lien</summary><p>' +
+      texte + ' <a href="' + url + '" target="_blank" rel="noopener">' + titre + '</a></p></details></li>';
+  }).join('');
   const concours = p.id === 'hegel' ? lienPDF('5', 19, 'Le texte de Hegel à l’écrit du bac +5 (p. 19)')
     : p.id === 'kant' ? lienPDF('3', 65, 'Kant dans un entretien de la session 2026 (p. 65)') : '';
   return `${retour('philosophes', 'Tous les philosophes')}
     <div class="etiquettes">${badge(p.br, branches[p.br])} ${p.aussi ? badge(p.aussi, branches[p.aussi]) : ''} ${badge('', periodes[p.periode].titre)}</div>
-    <h1>${nom(p)}</h1>${p.dates ? `<p class="dates">${p.dates}</p>` : ''}
-    <div class="colonnes"><div>${Object.entries(p.rubriques || {'Repères biographiques':'','Idées essentielles':'','Œuvres majeures':''}).map(([t, contenu]) => rubrique(t, contenu)).join('')}</div>
-    <aside>${rubrique('Concepts du lexique', concepts)}${rubrique('Relations', liens)}
+    <h1>${nom(p)}</h1>${p.dates ? `<p class="dates">${p.dates}</p>` : ''}${p.id === 'marx' ? entrainementMarx() : ''}${editeurFiche(p)}
+    <div class="colonnes"><div>${Object.entries(rubriquesFiche(p)).map(([t, contenu]) => rubrique(proteger(t), contenu)).join('')}${extraitsFiche(p.id)}</div>
+    <aside>${rubrique('Concepts du lexique', concepts)}${rubrique('Relations', liens ? '<ul class="liste-relations">' + liens + '</ul>' : '')}
     ${concours ? rubrique('Pour le CAPES', concours) : ''}${coursAntiques(p.id)}
     ${p.source ? rubrique('Repère bibliographique', `<a href="${p.source}" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy · Maïmonide et la pensée islamique</a>`) : ''}
     ${p.sources ? rubrique('Sources', p.sources.map(([titre, url]) => `<a href="${url}" target="_blank" rel="noopener">${titre}</a>`).join(' · ')) : ''}</aside></div>`;
 }
 
+
+function editeurCourant(id, titre, auteurs) {
+  return `<details class="editeur-local"><summary>Modifier la fiche du courant</summary>
+    <form data-formulaire-edition="courant" data-id="${id}">
+      <label>Titre <input name="titre" required value="${proteger(titre).replaceAll('"','&quot;')}"></label>
+      ${zoneEdition('Repères', reperesCourant(id))}
+      ${choixEdition('Principaux représentants', 'representants', philosophes.map(p => [p.id, nom(p)]), auteurs.map(p => p.id))}
+      <button type="submit">Enregistrer la fiche</button>
+    </form>${outilsSauvegarde()}</details>
+    <p data-resultat-edition role="status">${erreurLectureEdition}</p>`;
+}
+
 function repertoire(type, id, lettre = '') {
   const vocabulaire = type === 'lexique';
   const titre = vocabulaire ? 'Lexique' : 'Courants';
-  const termes = vocabulaire ? lexique : courants;
+  const termes = vocabulaire ? termesLexique() : termesCourants();
   if (id) {
-    const auteurs = vocabulaire ? philosophes.filter(p => p.concepts.includes(id)) : [];
-    return `${retour(type, titre)}<h1>${termes[id]}</h1>
-      <div class="colonne-lecture">${rubrique(vocabulaire ? 'Définition' : 'Repères', vocabulaire ? (definitions[id] || '') : '')}
-      ${auteurs.length ? rubrique('Philosophes associés', auteurs.map(p => retour(p.id, nom(p))).join(' · ')) : ''}</div>`;
+    const notice = vocabulaire ? null : noticesCourants[id];
+    const auteurs = vocabulaire ? philosophes.filter(p => conceptsFiche(p).includes(id))
+      : representantsCourant(id);
+    const sources = notice ? notice.sources.map(([libelle, url]) =>
+      `<li><a href="${url}" target="_blank" rel="noopener">${libelle}</a></li>`).join('') : '';
+    return `${retour(type, titre)}<h1>${proteger(termes[id])}</h1>${vocabulaire ? editeurLexique(id, termes[id]) : editeurCourant(id, termes[id], auteurs)}
+      <div class="colonne-lecture">${rubrique(vocabulaire ? 'Définition' : 'Repères', vocabulaire ? definitionLexique(id) : reperesCourant(id))}
+      ${auteurs.length ? rubrique(vocabulaire ? 'Philosophes associés' : 'Principaux représentants',
+        auteurs.map(p => retour(p.id, nom(p))).join(' · ')) : ''}
+      ${sources ? rubrique('Sources', '<ul>' + sources + '</ul>') : ''}</div>`;
   }
   const entrees = Object.entries(termes).sort((a,b) => a[1].localeCompare(b[1], 'fr'));
-  if (!vocabulaire) return `<h1>${titre}</h1><div class="repertoire">${entrees.map(([k,t]) => `<a href="#${type}/${k}">${t}</a>`).join('')}</div>`;
-  const presentes = new Set(entrees.map(([,t]) => normaliser(t)[0].toUpperCase()));
+  if (!vocabulaire) return `<h1>${titre}</h1><div class="repertoire">${entrees.map(([k,t]) => `<a href="#${type}/${k}">${proteger(t)}</a>`).join('')}</div>`;
+  const presentes = new Set(entrees.map(([,t]) => normaliser(t).charAt(0).toUpperCase()));
   const abecedaire = `<nav class="abecedaire" aria-label="Abécédaire du lexique">
     <a href="#lexique" ${lettre ? '' : 'aria-current="page"'}>Tout</a>
     ${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l => presentes.has(l)
       ? `<a href="#lexique/lettre/${l}" ${lettre === l ? 'aria-current="page"' : ''}>${l}</a>`
       : `<span class="lettre-vide" aria-disabled="true">${l}</span>`).join('')}</nav>`;
-  const visibles = lettre ? entrees.filter(([,t]) => normaliser(t)[0].toUpperCase() === lettre) : entrees;
-  return `<h1>${titre}</h1>${abecedaire}<div class="repertoire ${lettre ? '' : 'repertoire-tout'}">${visibles.map(([k,t]) => `<a href="#${type}/${k}">${t}</a>`).join('')}</div>`;
+  const visibles = lettre ? entrees.filter(([,t]) => normaliser(t).charAt(0).toUpperCase() === lettre) : entrees;
+  return `<h1>${titre}</h1>${editeurLexique('')}${abecedaire}<div class="repertoire ${lettre ? '' : 'repertoire-tout'}">${visibles.map(([k,t]) => `<a href="#${type}/${k}">${proteger(t)}</a>`).join('')}</div>`;
 }
 
 function correctionConcours(niveau, annee, numero) {
@@ -348,8 +518,13 @@ function liensAttendus(niveau, annee) {
 }
 
 function exercices(segment, niveau) {
-  const boutons = [['bac','Baccalauréat'],['capes','CAPES'],['agregation','Agrégation']]
+  const boutons = [['bac','Baccalauréat'],['capes','CAPES'],['agregation','Agrégation'],['corpus','Corpus']]
     .map(([k,t]) => choix(t, segment === k, 'exercices/' + k)).join('');
+  if (segment === 'corpus') {
+    const documents = corpusExercices.map(([titre, chemin]) => `<li>${docBac(encodeURI(chemin), proteger(titre))}</li>`).join('');
+    return `<h1>Corpus de textes</h1><div class="onglets" aria-label="Exercices">${boutons}</div>
+      <section class="carte">${documents ? '<ul>' + documents + '</ul>' : '<p>Aucun corpus PDF ajouté pour le moment.</p>'}</section>`;
+  }
   const modalites = segment === 'bac' ? '' : ressourcesMethodes.modalites[niveau];
   const methodes = `<details class="methodologie"><summary>Méthodologie</summary>
     <div class="carte methode-contenu"><h2>Repères de méthode${modalites ? ' et modalités' : ''}</h2>
@@ -378,7 +553,7 @@ function exercices(segment, niveau) {
       <div id="sujets-concours" aria-live="polite">${sujetsConcours(niveau, '2026')}</div></section></div>`;
   }
   return `<h1>S’entraîner,<br><em>épreuve par épreuve</em></h1>
-    <div class="onglets" aria-label="Examen ou concours">${boutons}</div>${corps}${methodes}`;
+    <div class="onglets" aria-label="Examen ou concours">${boutons}</div>${segment === 'agregation' ? entrainementMarx() : ''}${corps}${methodes}`;
 }
 
 function synthese(niveau, annee = '2026') {

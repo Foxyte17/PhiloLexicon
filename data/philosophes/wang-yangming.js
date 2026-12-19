@@ -6,6 +6,13 @@ philosophes.push({
   "periode": "renaissance",
   "br": "chine",
   "s": 2,
-  "dates": "",
-  "concepts": []
+  "dates": "1472 - 1529",
+  "ecole": "neoconfucianisme",
+  "sources": [["Stanford Encyclopedia of Philosophy", "https://plato.stanford.edu/entries/wang-yangming/"]],
+  "concepts": [],
+  "rubriques": {
+    "Repères biographiques": "",
+    "Idées essentielles": "<p>Sous les Ming, Wang Yangming critique la lecture de la <em>Grande Étude</em> proposée par <a href=\"#zhu-xi\">Zhu Xi</a>.</p>",
+    "Œuvres majeures": ""
+  }
 });

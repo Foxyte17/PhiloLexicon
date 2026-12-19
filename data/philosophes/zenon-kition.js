@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 2,
   "dates": "vers 334 - vers 262 av. J.-C. (À vérifier)",
-  "concepts": [],
+  "concepts": ["vertu", "vivre-selon-la-nature", "assentiment"],
   "ecole": "stoicisme",
   "ecoles": [],
   "rubriques": {

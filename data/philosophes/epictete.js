@@ -7,7 +7,7 @@ philosophes.push({
   "br": "occident",
   "s": 2,
   "dates": "vers 50 - vers 135 apr. J.-C. (À vérifier)",
-  "concepts": [],
+  "concepts": ["ce-qui-depend-de-nous", "assentiment", "prohairesis"],
   "ecole": "stoicisme",
   "ecoles": [],
   "rubriques": {

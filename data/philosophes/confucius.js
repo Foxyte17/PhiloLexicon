@@ -7,7 +7,7 @@ philosophes.push({
   "br": "chine",
   "s": 3,
   "dates": "551 - 479 av. J.-C. (chronologie traditionnelle)",
-  "concepts": [],
+  "concepts": ["ren", "rectification-des-noms"],
   "ecole": "confucianisme",
   "ecoles": [],
   "rubriques": {
