@@ -1,6 +1,6 @@
 // Repères de la frise. Les rubriques rédigées pourront être validées séparément.
 philosophes.push({
-  "id": "senque",
+  "id": "seneque",
   "n": "Sénèque",
   "nom": "Sénèque",
   "periode": "antiquite",

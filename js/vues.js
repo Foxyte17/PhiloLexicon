@@ -129,7 +129,7 @@ const stationsAntiques = [
     ['auteurs-romains', nomEcole('academie-sceptique'), [['ciceron']]]
   ] },
   { titre: 'Époque impériale et Antiquité tardive', lignes: [
-    ['stoicisme', 'Stoïcisme impérial', [['senque'], ['epictete'], ['marc-aurele']]],
+    ['stoicisme', 'Stoïcisme impérial', [['seneque'], ['epictete'], ['marc-aurele']]],
     ['scepticisme', 'Pyrrhonisme', [['sextus-empiricus']]],
     ['platonisme', 'Néoplatonisme', [['plotin'], ['jamblique'], ['hypatie']]]
   ] },
