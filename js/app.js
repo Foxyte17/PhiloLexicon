@@ -130,13 +130,13 @@ function tracerLignesHeritage() {
   const montaigne = mesurer('[data-scepticisme-montaigne]');
   const laBoetie = mesurer('.point[href="#la-boetie"] .disque');
   const disqueMontaigne = mesurer('[data-scepticisme-montaigne] .disque');
-  if (laBoetie && disqueMontaigne) {
+  const pointsRenaissance = mesurer('.renaissance .frise-branche.occident > .points');
+  if (laBoetie && disqueMontaigne && pointsRenaissance) {
     const departX = x(laBoetie.left + laBoetie.width / 2);
     const arriveeX = x(disqueMontaigne.left + disqueMontaigne.width / 2);
-    const monte = laBoetie.top > disqueMontaigne.top;
-    const departY = y(monte ? laBoetie.top : laBoetie.bottom);
-    const arriveeY = y(monte ? disqueMontaigne.bottom : disqueMontaigne.top);
-    const passage = Math.round((departY + arriveeY) / 2);
+    const departY = y(laBoetie.bottom);
+    const arriveeY = y(disqueMontaigne.bottom) + 1;
+    const passage = y(pointsRenaissance.bottom) + 4;
     tracer('la-boetie-montaigne', `M ${departX} ${departY} V ${passage} H ${arriveeX} V ${arriveeY}`);
   } else tracer('la-boetie-montaigne');
   const couloir = 3;

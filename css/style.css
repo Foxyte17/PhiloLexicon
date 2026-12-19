@@ -96,7 +96,7 @@ main{padding:clamp(2rem,4vw,4rem) 0 4rem;outline:none}
 .trait-aristotelicien{stroke:var(--trait-aristotelicien)}
 .trait-avicennien{stroke:var(--arabe)}
 .trait-sceptique{stroke:var(--trait-sceptique)}
-.modernite :is(.ecole.empirisme,.ecole.imbriquee):has([data-scepticisme-arrivee]),.renaissance .ecole.scepticisme:has([data-scepticisme-montaigne]){order:-1}
+.renaissance :is(.ecole.empirisme,.ecole.imbriquee):has([data-scepticisme-arrivee]),.renaissance .ecole.scepticisme:has([data-scepticisme-montaigne]){order:-1}
 :root{--trait-sceptique:#596274}
 :root[data-theme=sombre]{--trait-sceptique:#aeb9cd}
 [data-trace="heritage-inde"]{stroke:var(--couleur)}

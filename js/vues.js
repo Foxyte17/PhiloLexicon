@@ -397,17 +397,22 @@ function coursAntiques(id) {
     `<li><a href="${encodeURI(url)}" target="_blank" rel="noopener">${titre}</a></li>`).join('')}</ul>`);
 }
 
-function extraitsFiche(id) {
-  const auteur = {augustin: 'Augustin', anselme: 'Anselme', thomas: 'Thomas d’Aquin', averroes: 'Averroès'}[id];
-  if (!auteur) return '';
-  const extraits = textesBac.filter(texte => texte.a === auteur);
-  if (!extraits.length) return '';
+function extraitsFiche(p) {
+  const alias = {augustin: 'Augustin', anselme: 'Anselme', beauvoir: 'De Beauvoir', zhuangzi: 'Zhuangzi (Tchouang-Tseu)'};
+  const extraits = textesBac.filter(texte => [p.n, p.nom, alias[p.id]].includes(texte.a));
   const liens = extraits.map(({oeuvre, annee, voie, page, notions}) => {
     const titre = oeuvre || notions.map(cle => notionsBac[cle]).filter(Boolean).join(', ') || 'Explication de texte';
     return `<li><strong>${proteger(titre)}</strong> · Bac ${annee}, ${voiesBac[voie].toLowerCase()} ·
       ${docBac(recueils.textes, 'Texte p. ' + page, page)}</li>`;
-  }).join('');
-  return rubrique('Extraits', '<ul class="cours-antiques">' + liens + '</ul>');
+  });
+  if (p.id === 'marx') {
+    for (const {titre, reference, page} of ressourcesMarx.extraits) {
+      liens.push(`<li><strong>${proteger(titre)}</strong> · ${proteger(reference)} · Dossier d’entraînement à l’agrégation ·
+        ${docBac(encodeURI(ressourcesMarx.textes), 'Texte p. ' + page, page)}</li>`);
+    }
+  }
+  if (p.id === 'hegel') liens.push('<li>' + lienPDF('5', 19, 'Le texte de Hegel à l’écrit du CAPES bac +5 (p. 19)') + '</li>');
+  return liens.length ? rubrique('Extraits', '<ul class="cours-antiques">' + liens.join('') + '</ul>') : '';
 }
 
 
@@ -462,14 +467,11 @@ function editeurLexique(id, titre = '') {
 
 function entrainementMarx() {
   const sujet = encodeURI(ressourcesMarx.sujet);
-  const textes = encodeURI(ressourcesMarx.textes);
   return rubrique('Marx · Entraînement à l’agrégation', `<p>Documents de préparation fournis, distincts des annales officielles.</p>
     <p><strong>Introduction à la critique de la philosophie hégélienne du droit</strong> ·
       ${docBac(sujet, 'Sujet du 5 octobre 2026', 1)} ·
       ${docBac(sujet, 'Corrigé rédigé', 4)} ·
-      ${docBac(sujet, 'Remarques de méthode', 2)}</p>
-    <ul class="cours-antiques">${ressourcesMarx.extraits.map(({titre, reference, page}) =>
-      `<li>${docBac(textes, proteger(titre), page)} · ${proteger(reference)}</li>`).join('')}</ul>`);
+      ${docBac(sujet, 'Remarques de méthode', 2)}</p>`);
 }
 
 function fiche(p) {
@@ -482,17 +484,16 @@ function fiche(p) {
     return '<li>' + lien + '<details class="precision-relation"><summary>Nature du lien</summary><p>' +
       texte + ' <a href="' + url + '" target="_blank" rel="noopener">' + titre + '</a></p></details></li>';
   }).join('');
-  const concours = p.id === 'hegel' ? lienPDF('5', 19, 'Le texte de Hegel à l’écrit du bac +5 (p. 19)')
-    : p.id === 'kant' ? lienPDF('3', 65, 'Kant dans un entretien de la session 2026 (p. 65)') : '';
+  const concours = p.id === 'kant' ? lienPDF('3', 65, 'Kant dans un entretien de la session 2026 (p. 65)') : '';
   return `${retour('philosophes', 'Tous les philosophes')}
     <div class="etiquettes">${badge(p.br, branches[p.br])} ${p.aussi ? badge(p.aussi, branches[p.aussi]) : ''} ${badge('', periodes[p.periode].titre)}</div>
     <h1>${nom(p)}</h1>${p.dates ? `<p class="dates">${p.dates}</p>` : ''}${p.id === 'marx' ? entrainementMarx() : ''}${editeurFiche(p)}
-    <div class="colonnes"><div>${Object.entries(rubriquesFiche(p)).map(([t, contenu]) => rubrique(proteger(t), contenu)).join('')}${extraitsFiche(p.id)}</div>
+    <div class="colonnes"><div>${Object.entries(rubriquesFiche(p)).map(([t, contenu]) => rubrique(proteger(t), contenu)).join('')}</div>
     <aside>${rubrique('Concepts du lexique', concepts)}${rubrique('Relations', liens ? '<ul class="liste-relations">' + liens + '</ul>' : '')}
     ${concours ? rubrique('Pour le CAPES', concours) : ''}${coursAntiques(p.id)}
     ${p.source ? rubrique('Repère bibliographique', `<a href="${p.source}" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy · Maïmonide et la pensée islamique</a>`) : ''}
     ${p.sources ? rubrique('Sources', p.sources.map(([titre, url]) => `<a href="${url}" target="_blank" rel="noopener">${titre}</a>`).join(' · ')) : ''}
-    ${p.extraitBac ? rubrique('Extrait', `<blockquote>${proteger(p.extraitBac.texte)}</blockquote><p>${p.extraitBac.reference} · ${docBac(recueils.textes, 'Recueil du bac, p. ' + p.extraitBac.page, p.extraitBac.page)}</p>`) : ''}</aside></div>`;
+    ${extraitsFiche(p)}</aside></div>`;
 }
 
 

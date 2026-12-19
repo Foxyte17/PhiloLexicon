@@ -3,7 +3,7 @@ philosophes.push({
   "id": "hume",
   "n": "Hume",
   "nom": "Hume",
-  "periode": "modernite",
+  "periode": "renaissance",
   "br": "occident",
   "s": 2,
   "dates": "",
