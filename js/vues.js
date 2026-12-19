@@ -317,6 +317,60 @@ function suivi() {
   return `${retour('philosophes', 'Tous les philosophes')}<h1>Suivi de rédaction</h1>
     <p class="compte">${faites} fiches rédigées sur ${philosophes.length} · ${philosophes.length - faites} à rédiger · ${philosophes.filter(averifier).length} à vérifier</p>${parties}`;
 }
+function depot() {
+  return `<nav class="depot-vues" aria-label="Dépôt">
+      <button type="button" data-depot-vue="depot" aria-current="page">Déposer</button>
+      <button type="button" data-depot-vue="journal">Journal</button>
+    </nav>
+    <section class="depot" data-depot-panneau="depot" aria-labelledby="depot-titre">
+      <h2 id="depot-titre">Copie et consignes</h2>
+      <div class="depot-grille">
+        <label>Sujet<textarea id="depot-sujet" rows="3" placeholder="Coller le sujet"></textarea></label>
+        <label>Concours<select id="depot-concours"><option>Bac</option><option>CAPES bac +5</option><option>CAPES bac +3</option><option>Agrégation</option></select></label>
+        <label>Durée<input id="depot-duree" type="text" placeholder="4 h"></label>
+        <label>Mode<select id="depot-mode"><option>Manuscrit</option><option>Ordinateur</option></select></label>
+      </div>
+      <label>Copie<textarea id="depot-copie" rows="14" placeholder="Coller la copie ou déposer un fichier"></textarea></label>
+      <label class="depot-fichier">Déposer un fichier<input id="depot-fichier" type="file" accept=".txt,.md,.docx,.odt,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text"></label>
+      <p class="depot-avertissement" data-depot-fichier-info></p>
+      <label>Grille officielle ou rapport du jury (facultatif)<textarea id="depot-rapport" rows="4" placeholder="Coller les attendus ou la synthèse du rapport"></textarea></label>
+      <p class="depot-avertissement">Si la grille officielle manque, les jurys le signaleront et donneront une appréciation qualitative plutôt qu’une note précise.</p>
+      <div class="depot-actions">
+        <button type="button" data-depot-copier="a" data-depot-ouvrir="https://chatgpt.com/">Copier Jury A + ouvrir ChatGPT</button>
+        <button type="button" data-depot-copier="b" data-depot-ouvrir="https://gemini.google.com/">Copier Jury B + ouvrir Gemini</button>
+        <button type="button" data-depot-copier="langue" data-depot-ouvrir="https://claude.ai/">Copier Langue + ouvrir Claude</button>
+        <button type="button" data-depot-copier="arbitre">Copier Arbitre pour OpenCode</button>
+      </div>
+      <p class="depot-resultat" data-depot-resultat role="status" aria-live="polite"></p>
+      <h2>Rapports collés</h2>
+      <div class="depot-rapports">
+        <div class="depot-rapport"><label>Rapport A - ChatGPT / Astra<textarea id="depot-rapport-a" rows="5" placeholder="Coller le rapport du premier jury"></textarea></label>
+          <button type="button" data-depot-telecharger="depot-rapport-a">Télécharger en .md</button></div>
+        <div class="depot-rapport"><label>Rapport B - Gemini Pro<textarea id="depot-rapport-b" rows="5" placeholder="Coller le rapport du second jury"></textarea></label>
+          <button type="button" data-depot-telecharger="depot-rapport-b">Télécharger en .md</button></div>
+        <div class="depot-rapport"><label>Rapport Langue - Claude<textarea id="depot-rapport-langue" rows="5" placeholder="Coller les remarques de langue"></textarea></label>
+          <button type="button" data-depot-telecharger="depot-rapport-langue">Télécharger en .md</button></div>
+      </div>
+      <h2>Note et synthèse</h2>
+      <div class="depot-notes">
+        <label>Note A<input id="depot-note-a" type="text" inputmode="decimal" placeholder="ex. 14"></label>
+        <label>Note B<input id="depot-note-b" type="text" inputmode="decimal" placeholder="ex. 12"></label>
+        <p class="depot-moyenne">Moyenne : <strong id="depot-moyenne">—</strong> / 20</p>
+      </div>
+      <div class="depot-synthese"><label>Synthèse finale (collée depuis l’arbitre)<textarea id="depot-synthese" rows="5" placeholder="Coller la synthèse en 5 lignes"></textarea></label>
+        <button type="button" data-depot-telecharger="depot-synthese">Télécharger la synthèse en .md</button></div>
+      <div class="depot-enregistrement">
+        <button type="button" id="depot-enregistrer">Enregistrer dans le journal</button>
+        <button type="button" id="depot-nouveau">Nouvelle copie</button>
+      </div>
+    </section>
+    <section class="depot-journal" data-depot-panneau="journal" aria-labelledby="depot-journal-titre" hidden>
+      <h2 id="depot-journal-titre">Journal des copies</h2>
+      <p class="depot-avertissement">Journal local : il n’est ni synchronisé ni exporté. Il disparaît si les données du navigateur sont vidées.</p>
+      <div id="depot-journal-liste"></div>
+    </section>`;
+}
+
 function rubrique(titre, contenu) {
   return `<section class="rubrique"><h2>${titre}</h2>${contenu || aRediger}</section>`;
 }
@@ -523,8 +577,11 @@ function liensAttendus(niveau, annee) {
 }
 
 function exercices(segment, niveau) {
-  const boutons = [['bac','Baccalauréat'],['capes','CAPES'],['agregation','Agrégation'],['corpus','Corpus']]
+  const boutons = [['bac','Baccalauréat'],['capes','CAPES'],['agregation','Agrégation'],['corpus','Corpus'],['depot','Dépôt']]
     .map(([k,t]) => choix(t, segment === k, 'exercices/' + k)).join('');
+  if (segment === 'depot') {
+    return `<h1>Dépôt de copies</h1><div class="onglets" aria-label="Exercices">${boutons}</div>${depot()}`;
+  }
   if (segment === 'corpus') {
     const documents = corpusExercices.map(([titre, chemin]) => `<li>${docBac(encodeURI(chemin), proteger(titre))}</li>`).join('');
     return `<h1>Corpus de textes</h1><div class="onglets" aria-label="Exercices">${boutons}</div>

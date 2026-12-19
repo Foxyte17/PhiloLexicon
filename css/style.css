@@ -210,7 +210,7 @@ input,select{background:var(--carte);border:1px solid var(--bord);border-radius:
 .sommaire{position:sticky;top:1rem}.sommaire h2{font-size:1.2rem;margin-bottom:.5rem}.epreuve{border-top:2px solid var(--encre);padding:1.3rem 0 2rem;scroll-margin:1rem}.epreuve h2{font-size:1.85rem;margin:.25rem 0 .6rem}
 .donnant{color:var(--muted)}.epreuve h3{margin:1.2rem 0 .3rem}.epreuve p{max-width:75ch}.pages a{font-size:.86rem}.epreuve:focus{outline:none}
 @media(max-width:1050px){.barre,main{width:94%}.index{grid-template-columns:1fr 1fr}.dossier strong{font-size:1.1rem}}
-@media(max-width:780px){
+@media(max-width:900px){
   .barre,main{width:92%}.barre{flex-wrap:wrap;gap:0;min-height:0;padding-top:.9rem}.marque{font-size:1.7rem}header nav{order:3;width:100%;min-width:0;flex-wrap:wrap;justify-content:space-between;gap:.45rem}
   header nav a{min-height:44px;padding-top:.45rem;font-size:.82rem}.intro{display:block;margin-bottom:1rem}.dossier{margin-top:1.45rem;width:auto;display:inline-flex;gap:.85rem;padding:.55rem .9rem .55rem 0;border:0}
   .livre{width:31px;height:43px}.livre b{font-size:1.25rem}.dossier strong{display:inline-block;margin-right:.5rem}.dossier small{display:block}
@@ -334,3 +334,31 @@ summary{cursor:pointer}summary:focus-visible{outline:2px solid var(--bleu);outli
 .sources-marx p{margin:.4rem 0;line-height:1.55}
 .citation-marx{margin:.8rem 0 1.2rem;padding:.6rem .85rem;border-inline-start:3px solid var(--bleu);background:var(--papier)}
 .citation-marx p{margin:0}
+
+.depot{max-width:74rem}
+.depot h2{margin:1.5rem 0 .7rem}
+.depot-grille,.depot-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;align-items:end}
+.depot label{display:grid;gap:.28rem;min-width:0;font-size:.88rem;font-weight:650}
+.depot input,.depot select,.depot textarea{width:100%;min-width:0;padding:.5rem .6rem;border:1px solid var(--bord);border-radius:.3rem;background:var(--papier);font:inherit}
+.depot textarea{resize:vertical;overflow-wrap:anywhere}
+.depot-avertissement{max-width:75ch;margin:.6rem 0;color:var(--muted);font-size:.86rem}
+.depot-vues{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1rem}
+.depot-vues button{padding:.5rem .75rem;border:1px solid var(--bord);border-radius:.35rem;background:var(--carte)}
+.depot-vues button:hover,.depot-vues button[aria-current="page"]{border-color:var(--bleu);color:var(--bleu)}
+.depot-actions,.depot-enregistrement{display:flex;flex-wrap:wrap;gap:.6rem;margin:.9rem 0}
+.depot-actions button,.depot-enregistrement button{padding:.5rem .75rem;border:1px solid var(--bord);border-radius:.35rem;background:var(--carte)}
+.depot-actions button:hover{border-color:var(--bleu);color:var(--bleu)}
+.depot-resultat{min-height:1.4rem;color:var(--muted);font-size:.88rem}
+.depot-rapports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.9rem}
+.depot-rapport,.depot-synthese{display:grid;gap:.4rem;align-content:start}
+.depot-rapport button,.depot-synthese button{justify-self:start;padding:.32rem .55rem;border:1px solid var(--bord);border-radius:.35rem;background:var(--carte);font-size:.82rem}
+.depot-rapport button:hover,.depot-synthese button:hover{border-color:var(--bleu);color:var(--bleu)}
+.depot-fichier input{padding:.4rem;border:1px solid var(--bord);border-radius:.3rem;background:var(--papier)}
+.depot-moyenne{align-self:center;font-size:1.1rem}
+.depot-journal{margin-top:1rem;border-top:2px solid var(--encre);padding-top:1rem}
+.depot-entree{border-bottom:1px solid var(--ligne);padding:1rem 0}
+.depot-entree h3{font-family:var(--serif);font-size:1.1rem;margin-bottom:.35rem;overflow-wrap:anywhere}
+.depot-entree pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.45rem 0 0;padding:.6rem;background:var(--carte);border:1px solid var(--ligne);border-radius:.3rem;font:.84rem/1.5 var(--sans)}
+.depot-entree details{margin-top:.5rem}
+.depot-entree summary{cursor:pointer;color:var(--bleu);font-weight:650}
+@media(max-width:780px){.depot-grille,.depot-rapports{grid-template-columns:1fr}.depot-actions button{width:100%}}

@@ -357,6 +357,368 @@ function animerVisualisation() {
   decrire();
 }
 
+const depotCleJournal = 'philolexicon-depot-journal';
+
+function depotValeur(id) {
+  const champ = document.getElementById(id);
+  return champ ? champ.value.trim() : '';
+}
+
+function depotRemplacer(texte) {
+  return texte || '[Non fourni]';
+}
+
+function depotMessage(texte) {
+  const sortie = contenu.querySelector('[data-depot-resultat]');
+  if (sortie) sortie.textContent = texte;
+}
+
+function promptDepot(role) {
+  const sujet = depotRemplacer(depotValeur('depot-sujet'));
+  const concours = depotValeur('depot-concours') || '[Non fourni]';
+  const duree = depotRemplacer(depotValeur('depot-duree'));
+  const mode = depotValeur('depot-mode') || '[Non fourni]';
+  const copie = depotRemplacer(depotValeur('depot-copie'));
+  const grille = depotRemplacer(depotValeur('depot-rapport'));
+  if (role === 'a') {
+    return `Tu es correcteur de philosophie. Tu reçois un sujet brut, les conditions et une copie.
+
+Sujet : ${sujet}
+Concours : ${concours}
+Conditions : ${duree}, ${mode}
+Copie : ${copie}
+Grille officielle : ${grille}. Si elle n’est pas fournie ou est marquée [Non fourni], dis-le clairement et ne prétends pas connaître les attendus.
+
+Travaille uniquement la problématisation, la thèse, le plan, l’enchaînement des idées et la rigueur des concepts. Ne corrige pas la langue.
+N’invente aucune référence, œuvre, date ou attribution. Toute référence est suivie de « À vérifier ».
+Pour chaque remarque : cite un passage court de la copie, explique le problème, propose une amélioration.
+
+Rends en quatre parties : Note ou fourchette justifiée / Points forts / Points faibles / Correction de la problématisation et du plan.
+Réponds uniquement en Markdown brut, sans introduction ni bloc de code autour de la réponse.`;
+  }
+  if (role === 'b') {
+    return `Tu es un second correcteur de philosophie, indépendant du premier. Tu n’as pas lu son rapport et tu ne cherches pas à le confirmer.
+
+Sujet : ${sujet}
+Concours : ${concours}
+Conditions : ${duree}, ${mode}
+Copie : ${copie}
+Grille officielle : ${grille}. Si elle n’est pas fournie ou est marquée [Non fourni], dis-le clairement et donne une appréciation qualitative plutôt qu’une note précise.
+
+Examine le problème posé, la thèse, les distinctions conceptuelles, le plan, l’usage des exemples et la force de l’argument. Laisse la langue de côté.
+Interdiction d’inventer références, œuvres ou dates. Marque chaque référence « À vérifier ».
+Chaque critique s’appuie sur un passage cité de la copie.
+
+Rends : Appréciation ou note / Points forts / Points faibles / Reformulation possible de la problématique.
+Réponds uniquement en Markdown brut, sans introduction ni bloc de code autour de la réponse.`;
+  }
+  if (role === 'langue') {
+    return `Tu es relecteur de français pour une copie de philosophie. Tu ne juges pas le fond.
+
+Copie : ${copie}
+
+Signale uniquement : grammaire, syntaxe, accords, ponctuation, fluidité, répétitions, lourdeurs.
+Pour chaque point : passage exact, nature de la faute, correction proposée. Ne réécris pas toute la copie. Ne change pas le sens.
+
+Rends une liste numérotée, puis une phrase courte sur la fluidité globale.
+Réponds uniquement en Markdown brut, sans introduction ni bloc de code autour de la réponse.`;
+  }
+  return `Tu es l’arbitre. Tu reçois deux rapports de jury, un rapport de langue et les notes saisies à partir des copies.
+
+Note A : ${depotRemplacer(depotValeur('depot-note-a'))}
+Note B : ${depotRemplacer(depotValeur('depot-note-b'))}
+Rapport A : ${depotRemplacer(depotValeur('depot-rapport-a'))}
+Rapport B : ${depotRemplacer(depotValeur('depot-rapport-b'))}
+Rapport Langue : ${depotRemplacer(depotValeur('depot-rapport-langue'))}
+
+Si les deux jurys s’accordent à moins de 2 points, confirme en une ligne la moyenne calculée à partir des notes A et B.
+Sinon, donne une fourchette et justifie la divergence en citant les passages contradictoires.
+N’invente aucune référence. Ne refais pas la correction complète.
+Rédige enfin une synthèse finale en 5 lignes maximum à partir des trois rapports, avec les points à corriger en priorité.
+Réponds uniquement en Markdown brut, sans introduction ni bloc de code autour de la réponse.`;
+}
+
+function texteElementXml(element, famille) {
+  const espaceOdt = 'urn:oasis:names:tc:opendocument:xmlns:text:1.0';
+  let sortie = '';
+  for (const noeud of element.childNodes) {
+    if (noeud.nodeType === 3) {
+      sortie += noeud.nodeValue;
+    } else if (noeud.nodeType === 1) {
+      const nom = noeud.localName;
+      if (famille === 'odt') {
+        if (nom === 's') {
+          const compte = Number(noeud.getAttributeNS(espaceOdt, 'c') || noeud.getAttribute('c') || 1);
+          sortie += ' '.repeat(Number.isFinite(compte) ? compte : 1);
+        } else if (nom === 'tab') {
+          sortie += '\t';
+        } else if (nom === 'line-break') {
+          sortie += '\n';
+        } else {
+          sortie += texteElementXml(noeud, famille);
+        }
+      } else if (nom === 'tab') {
+        sortie += '\t';
+      } else if (nom === 'br' || nom === 'cr') {
+        sortie += '\n';
+      } else {
+        sortie += texteElementXml(noeud, famille);
+      }
+    }
+  }
+  return sortie;
+}
+
+function extraireTexteXml(xml, noms, famille) {
+  const documentXml = new DOMParser().parseFromString(xml, 'application/xml');
+  if (documentXml.querySelector('parsererror')) throw new Error('Le contenu du document est illisible.');
+  return [...documentXml.getElementsByTagName('*')]
+    .filter(element => noms.includes(element.localName))
+    .map(element => texteElementXml(element, famille))
+    .filter(texte => texte.trim())
+    .join('\n\n');
+}
+
+async function lireEntreeZip(fichier, chemin) {
+  const octets = new Uint8Array(await fichier.arrayBuffer());
+  const vue = new DataView(octets.buffer, octets.byteOffset, octets.byteLength);
+  let fin = -1;
+  for (let i = octets.length - 22; i >= Math.max(0, octets.length - 65557); i--) {
+    if (vue.getUint32(i, true) === 0x06054b50) {
+      fin = i;
+      break;
+    }
+  }
+  if (fin < 0) throw new Error('Archive illisible.');
+  const entrees = vue.getUint16(fin + 10, true);
+  let curseur = vue.getUint32(fin + 16, true);
+  for (let i = 0; i < entrees; i++) {
+    if (vue.getUint32(curseur, true) !== 0x02014b50) throw new Error('Archive illisible.');
+    const methode = vue.getUint16(curseur + 10, true);
+    const tailleCompressee = vue.getUint32(curseur + 20, true);
+    const nomLongueur = vue.getUint16(curseur + 28, true);
+    const extraLongueur = vue.getUint16(curseur + 30, true);
+    const commentaireLongueur = vue.getUint16(curseur + 32, true);
+    const debutLocal = vue.getUint32(curseur + 42, true);
+    const nomEntree = new TextDecoder().decode(octets.subarray(curseur + 46, curseur + 46 + nomLongueur));
+    if (nomEntree === chemin) {
+      if (vue.getUint32(debutLocal, true) !== 0x04034b50) throw new Error('Archive illisible.');
+      const debutDonnees = debutLocal + 30 + vue.getUint16(debutLocal + 26, true) + vue.getUint16(debutLocal + 28, true);
+      const compres = octets.subarray(debutDonnees, debutDonnees + tailleCompressee);
+      if (methode === 0) return new TextDecoder().decode(compres);
+      if (methode === 8) {
+        if (typeof DecompressionStream !== 'function') throw new Error('Ce navigateur ne peut pas lire ce format compressé.');
+        const flux = new Blob([compres]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        return await new Response(flux).text();
+      }
+      throw new Error('Compression non prise en charge.');
+    }
+    curseur += 46 + nomLongueur + extraLongueur + commentaireLongueur;
+  }
+  throw new Error('Fichier ' + chemin + ' introuvable.');
+}
+
+async function lireFichierDepot(fichier) {
+  const nom = fichier.name.toLowerCase();
+  if (nom.endsWith('.txt') || nom.endsWith('.md')) {
+    return (await fichier.text()).replace(/\r\n?/g, '\n');
+  }
+  if (nom.endsWith('.docx')) {
+    return extraireTexteXml(await lireEntreeZip(fichier, 'word/document.xml'), ['p'], 'docx');
+  }
+  if (nom.endsWith('.odt')) {
+    return extraireTexteXml(await lireEntreeZip(fichier, 'content.xml'), ['p', 'h'], 'odt');
+  }
+  throw new Error('Format non pris en charge. Utilise .txt, .md, .docx ou .odt.');
+}
+
+function telechargerRapportDepot(id) {
+  const texte = depotValeur(id);
+  if (!texte) {
+    depotMessage('Aucun texte à télécharger dans ce champ.');
+    return;
+  }
+  const base = normaliser(depotValeur('depot-sujet'))
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'copie';
+  const suffixes = {
+    'depot-rapport-a': 'jury-a',
+    'depot-rapport-b': 'jury-b',
+    'depot-rapport-langue': 'langue',
+    'depot-synthese': 'synthese'
+  };
+  const nomFichier = base + '-' + (suffixes[id] || 'rapport') + '.md';
+  const url = URL.createObjectURL(new Blob([texte], {type: 'text/markdown;charset=utf-8'}));
+  const lien = document.createElement('a');
+  lien.href = url;
+  lien.download = nomFichier;
+  lien.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  depotMessage('Fichier ' + nomFichier + ' téléchargé.');
+}
+
+async function copierDepot(texte) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(texte);
+      return true;
+    }
+  } catch {}
+  const zone = document.createElement('textarea');
+  zone.value = texte;
+  zone.setAttribute('readonly', '');
+  zone.style.position = 'fixed';
+  zone.style.top = '-1000px';
+  document.body.appendChild(zone);
+  zone.select();
+  try {
+    if (document.execCommand('copy')) {
+      zone.remove();
+      return true;
+    }
+  } catch {}
+  zone.remove();
+  return false;
+}
+
+function lireJournalDepot() {
+  try {
+    const brut = localStorage.getItem(depotCleJournal);
+    const valeurs = brut ? JSON.parse(brut) : [];
+    return Array.isArray(valeurs) ? valeurs : [];
+  } catch {
+    return [];
+  }
+}
+
+function ecrireJournalDepot(journal) {
+  try {
+    localStorage.setItem(depotCleJournal, JSON.stringify(journal));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function elementTexte(tag, texte) {
+  const element = document.createElement(tag);
+  element.textContent = texte;
+  return element;
+}
+
+function rendreJournalDepot() {
+  const liste = document.getElementById('depot-journal-liste');
+  if (!liste) return;
+  liste.replaceChildren();
+  const journal = lireJournalDepot();
+  if (!journal.length) {
+    liste.appendChild(elementTexte('p', 'Aucune copie enregistrée.'));
+    return;
+  }
+  for (const entree of journal.slice().reverse()) {
+    const article = document.createElement('article');
+    article.className = 'depot-entree';
+    article.appendChild(elementTexte('h3', String(entree.date || '') + ' · ' +
+      String(entree.sujet || 'Sans sujet') + ' · ' + String(entree.concours || '')));
+    article.appendChild(elementTexte('p', 'Durée : ' + String(entree.duree || 'non précisée') +
+      ' · Mode : ' + String(entree.mode || 'non précisé') +
+      ' · Note A : ' + String(entree.noteA || '—') +
+      ' · Note B : ' + String(entree.noteB || '—') +
+      ' · Moyenne : ' + String(entree.moyenne || '—')));
+    const parties = [
+      ['Copie', entree.copie], ['Grille officielle', entree.grille],
+      ['Rapport A', entree.rapportA], ['Rapport B', entree.rapportB],
+      ['Rapport Langue', entree.rapportLangue], ['Synthèse', entree.synthese]
+    ];
+    for (const [titre, texte] of parties) {
+      if (!texte) continue;
+      const bloc = document.createElement('details');
+      bloc.append(elementTexte('summary', titre), elementTexte('pre', String(texte)));
+      article.appendChild(bloc);
+    }
+    liste.appendChild(article);
+  }
+}
+
+function noteDepot(valeur) {
+  const propre = valeur.replace(/\s/g, '').replace(',', '.');
+  if (!propre) return null;
+  const nombre = Number(propre);
+  return Number.isFinite(nombre) && nombre >= 0 && nombre <= 20 ? nombre : null;
+}
+
+function actualiserMoyenneDepot() {
+  const sortie = document.getElementById('depot-moyenne');
+  if (!sortie) return;
+  const a = noteDepot(depotValeur('depot-note-a'));
+  const b = noteDepot(depotValeur('depot-note-b'));
+  sortie.textContent = a === null || b === null
+    ? '—'
+    : ((a + b) / 2).toLocaleString('fr-FR', {maximumFractionDigits: 2});
+}
+
+function basculerDepot(vue) {
+  for (const panneau of contenu.querySelectorAll('[data-depot-panneau]')) {
+    panneau.hidden = panneau.dataset.depotPanneau !== vue;
+  }
+  for (const bouton of contenu.querySelectorAll('[data-depot-vue]')) {
+    if (bouton.dataset.depotVue === vue) bouton.setAttribute('aria-current', 'page');
+    else bouton.removeAttribute('aria-current');
+  }
+}
+
+function initialiserDepot() {
+  basculerDepot('depot');
+  actualiserMoyenneDepot();
+  rendreJournalDepot();
+}
+
+function enregistrerCopieDepot() {
+  const moyenne = document.getElementById('depot-moyenne')?.textContent || '—';
+  const entree = {
+    date: new Date().toLocaleString('fr-FR'),
+    sujet: depotValeur('depot-sujet'),
+    concours: depotValeur('depot-concours'),
+    duree: depotValeur('depot-duree'),
+    mode: depotValeur('depot-mode'),
+    copie: depotValeur('depot-copie'),
+    grille: depotValeur('depot-rapport'),
+    rapportA: depotValeur('depot-rapport-a'),
+    rapportB: depotValeur('depot-rapport-b'),
+    rapportLangue: depotValeur('depot-rapport-langue'),
+    noteA: depotValeur('depot-note-a'),
+    noteB: depotValeur('depot-note-b'),
+    moyenne,
+    synthese: depotValeur('depot-synthese')
+  };
+  const utile = ['sujet', 'copie', 'rapportA', 'rapportB', 'rapportLangue', 'synthese']
+    .some(cle => entree[cle]);
+  if (!utile) {
+    depotMessage('Rien à enregistrer : ajoute un sujet, une copie ou un rapport.');
+    return;
+  }
+  const journal = lireJournalDepot();
+  journal.push(entree);
+  if (ecrireJournalDepot(journal)) {
+    rendreJournalDepot();
+    depotMessage('Copie enregistrée dans ce navigateur.');
+  } else {
+    depotMessage('Le navigateur n’a pas pu enregistrer cette copie.');
+  }
+}
+
+function nouvelleCopieDepot() {
+  if (!confirm('Effacer les champs actuels ? Le journal reste conservé.')) return;
+  for (const champ of contenu.querySelectorAll('.depot input, .depot textarea')) champ.value = '';
+  const info = contenu.querySelector('[data-depot-fichier-info]');
+  if (info) info.textContent = '';
+  const concours = document.getElementById('depot-concours');
+  const mode = document.getElementById('depot-mode');
+  if (concours) concours.value = 'Bac';
+  if (mode) mode.value = 'Manuscrit';
+  actualiserMoyenneDepot();
+  depotMessage('Champs effacés.');
+}
+
 function afficher(deplacement) {
   const [page, section, sousSection, precision] = (location.hash.slice(1) || 'frise').split('/');
   let onglet = page;
@@ -381,11 +743,12 @@ function afficher(deplacement) {
     contenu.innerHTML = article ? article.rendre() : visualisation();
     if (article) article.initialiser();
   } else if (page === 'exercices') {
-    const segment = ['bac','agregation','corpus'].includes(section) ? section : 'capes';
+    const segment = ['bac','agregation','corpus','depot'].includes(section) ? section : 'capes';
     let selection = 'agregation';
     if (segment === 'bac') selection = Object.hasOwn(voiesBac, sousSection) ? sousSection : 'generale';
     if (segment === 'capes') selection = sousSection === '3' ? '3' : '5';
     contenu.innerHTML = exercices(segment, selection);
+    if (segment === 'depot') initialiserDepot();
   } else if (page === 'notion' && ['generale','techno'].includes(section) && notionsDe(section).includes(sousSection)) {
     onglet = 'exercices';
     contenu.innerHTML = sujetsNotion(section, sousSection);
@@ -433,6 +796,55 @@ contenu.addEventListener('change', event => {
   }
   if (event.target.id === 'notion-bac') location.hash = 'notion/' + event.target.dataset.voie + '/' + event.target.value;
   if (event.target.id === 'periode') location.hash = 'philosophes' + (event.target.value ? '/' + event.target.value : '');
+});
+
+contenu.addEventListener('input', event => {
+  if (event.target.id === 'depot-note-a' || event.target.id === 'depot-note-b') actualiserMoyenneDepot();
+});
+
+contenu.addEventListener('change', async event => {
+  if (event.target.id !== 'depot-fichier') return;
+  const fichier = event.target.files[0];
+  if (!fichier) return;
+  try {
+    const texte = await lireFichierDepot(fichier);
+    const zone = document.getElementById('depot-copie');
+    if (zone) zone.value = texte;
+    const info = contenu.querySelector('[data-depot-fichier-info]');
+    if (info) info.textContent = 'Fichier lu : ' + fichier.name + '.';
+    depotMessage('Fichier ajouté dans le champ Copie.');
+  } catch (erreur) {
+    depotMessage('Lecture impossible : ' + erreur.message);
+  }
+});
+
+contenu.addEventListener('click', async event => {
+  const vue = event.target.closest('[data-depot-vue]');
+  if (vue) {
+    basculerDepot(vue.dataset.depotVue);
+    return;
+  }
+  if (event.target.id === 'depot-enregistrer') {
+    enregistrerCopieDepot();
+    return;
+  }
+  if (event.target.id === 'depot-nouveau') {
+    nouvelleCopieDepot();
+    return;
+  }
+  const telechargement = event.target.closest('[data-depot-telecharger]');
+  if (telechargement) {
+    telechargerRapportDepot(telechargement.dataset.depotTelecharger);
+    return;
+  }
+  const bouton = event.target.closest('[data-depot-copier]');
+  if (!bouton) return;
+  const copie = await copierDepot(promptDepot(bouton.dataset.depotCopier));
+  const lien = bouton.dataset.depotOuvrir;
+  depotMessage(copie
+    ? 'Message copié.' + (lien ? ' Onglet IA ouvert.' : ' À coller dans OpenCode.')
+    : 'Copie refusée par le navigateur : sélectionne le message manuellement.');
+  if (lien) window.open(lien, '_blank', 'noopener,noreferrer');
 });
 
 function messageEdition(message) {
