@@ -8,8 +8,10 @@ philosophes.push({
   "s": 2,
   "dates": "1748 - 1793",
   "concepts": [],
+  "ecole": "premieres-pensees-feministes",
   "f": true,
   "sources": [
+    ["Assemblée nationale · <em>Déclaration des droits de la femme et de la citoyenne</em>, 1791","https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/revolution-francaise/declaration-des-droits-de-la-femme-et-de-la-citoyenne-olympe-de-gouges"],
     ["Alderan · Olympe de Gouges et l’engagement contre l’esclavage", "https://www.alderan-philo.org/activite/les-femmes-en-philosophie/"],
     ["Wikipédia · Olympe de Gouges", "https://fr.wikipedia.org/wiki/Olympe_de_Gouges"]
   ],

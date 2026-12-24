@@ -9,5 +9,5 @@ philosophes.push({
   "dates": "",
   "concepts": [],
   "ecole": "phenomenologie",
-  "ecoles": ["existentialisme","sensualisme"]
+  "ecoles": ["existentialisme"]
 });

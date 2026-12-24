@@ -8,8 +8,10 @@ philosophes.push({
   "s": 2,
   "dates": "1809 - 1875",
   "concepts": [],
+  "ecole": "feminisme",
   "f": true,
   "sources": [
+    ["Jenny d’Héricourt · <em>La Femme affranchie</em>, 1860","https://fr.wikisource.org/wiki/Livre%3AH%C3%A9ricourt_-_La_Femme_affranchie%2C_1860%2C_tome_premier.pdf"],
     ["Alderan · Jenny d’Héricourt et la controverse avec Proudhon", "https://www.alderan-philo.org/activite/les-femmes-en-philosophie/"],
     ["Wikipédia · Jenny d’Héricourt", "https://fr.wikipedia.org/wiki/Jenny_d%27H%C3%A9ricourt"]
   ],

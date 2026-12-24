@@ -3,7 +3,7 @@ philosophes.push({
   "id": "schopenhauer",
   "n": "Schopenhauer",
   "nom": "Schopenhauer",
-  "periode": "contemporaine",
+  "periode": "modernite",
   "br": "occident",
   "s": 3,
   "dates": "",

@@ -1,77 +1,13 @@
 // Les noms et les textes proviennent des fichiers de données locaux.
 function point(p) {
   const supplement = p.aussi ? ` et ${branches[p.aussi]}` : '';
-  const lien = `<a class="point ${p.br}" data-courants="${[p.ecole, ...(p.ecoles || [])].filter(Boolean).join(' ')}"${p.id === 'sextus-empiricus' ? ' data-scepticisme-depart' : p.id === 'hume' ? ' data-scepticisme-arrivee' : p.id === 'pyrrhon' ? ' data-scepticisme-pyrrhon' : p.id === 'montaigne' ? ' data-scepticisme-montaigne' : ''} href="#${p.id}" aria-label="${nom(p)}, ${branches[p.br]}${supplement}">
-    <i class="disque taille-${p.s} ${p.aussi ? 'double' : ''}" aria-hidden="true"></i><span>${p.n}</span></a>`;
+  const dates = p.id === "mill" && p.dates ? " (" + p.dates + ")" : "";
+  const lien = `<a class="point ${p.br}" data-courants="${[p.ecole, ...(p.ecoles || [])].filter(Boolean).join(' ')}"${p.id === 'sextus-empiricus' ? ' data-scepticisme-depart' : p.id === 'hume' ? ' data-scepticisme-arrivee' : p.id === 'pyrrhon' ? ' data-scepticisme-pyrrhon' : p.id === 'montaigne' ? ' data-scepticisme-montaigne' : ''} href="#${p.id}" aria-label="${nom(p)}${dates}, ${branches[p.br]}${supplement}">
+    <i class="disque taille-${p.s} ${p.aussi ? 'double' : ''}" aria-hidden="true"></i><span>${p.n}${dates}</span></a>`;
   return lien;
 }
 
-const ecoles = {
-  milesiens: 'Milésiens',
-  pythagoriciens: 'Pythagoriciens',
-  eleates: 'Éléates',
-  atomistes: 'Atomistes',
-  sophistes: 'Sophistes',
-  idealisme: 'Idéalisme',
-  empirisme: 'Empirisme',
-  rationalisme: 'Rationalisme',
-  positivisme: 'Positivisme',
-  stoicisme: 'Stoïcisme',
-  epicurisme: 'Épicurisme',
-  structuralisme: 'Structuralisme',
-  phenomenologie: 'Phénoménologie',
-  materialisme: 'Matérialisme',
-  existentialisme: 'Existentialisme',
-  scepticisme: 'Scepticisme',
-  'academie-sceptique': 'Académie sceptique',
-  cynisme: 'Cynisme',
-  romantisme: 'Romantisme',
-  communisme: 'Communisme',
-  maoisme: 'Maoïsme',
-  socialisme: 'Socialisme',
-  liberalisme: 'Libéralisme',
-  libertarianisme: 'Libertarianisme',
-  contractualisme: 'Contractualisme',
-  anarchisme: 'Anarchisme',
-  humanisme: 'Humanisme',
-  feminisme: 'Féminisme',
-  utilitarisme: 'Utilitarisme',
-  platonisme: 'Platonisme',
-  aristotelisme: 'Aristotélisme',
-  neoplatonisme: 'Néoplatonisme',
-  neoaristotelisme: 'Néoaristotélisme',
-  cartesianisme: 'Cartesianisme',
-  bouddhisme: 'Bouddhisme',
-  advaita: 'Advaita Vedānta',
-  visistadvaita: 'Viśiṣṭādvaita',
-  vedanta: 'Vedānta',
-  samkhya: 'Sāṃkhya',
-  yoga: 'Yoga classique',
-  nyaya: 'Nyāya',
-  vaisheshika: 'Vaiśeṣika',
-  mimamsa: 'Mīmāṃsā',
-  jainisme: 'Jaïnisme',
-  'materialisme-indien': 'Matérialisme ancien',
-  artha: 'Pensée politique (artha)',
-  confucianisme: 'Confucianisme',
-  taoisme: 'Taoïsme',
-  naturalistes: 'École des naturalistes (yin-yang)',
-  legisme: 'Légisme',
-  neoconfucianisme: 'Néoconfucianisme',
-  mohisme: 'Mohisme',
-  'ecole-des-noms': 'École des noms',
-  thomisme: 'Thomisme',
-  'theologie-rationnelle': 'Théologie rationnelle',
-  'philosophie-analytique': 'Philosophie analytique',
-  vitalisme: 'Vitalisme',
-  pragmatisme: 'Pragmatisme',
-  lumieres: 'Lumières',
-  sensualisme: 'Sensualisme',
-  'post-modernisme': 'Postmodernisme',
-  pessimisme: 'Pessimisme',
-  hermeneutique: 'Herméneutique',
-  'idealisme-allemand': 'Idéalisme allemand'
-};
+// Les noms des écoles sont définis dans data/courants.js.
 
 const nomEcole = cle => ecoles[cle] || cle;
 
@@ -272,8 +208,8 @@ function frise() {
         <h3>${titre}</h3>
         <div class="points">${points}</div></section>`;
     }).join('');
-    const entete = id === 'avant' ? 'Les présocratiques' : `<a href="#philosophes/${id}">${periode.titre}</a>`;
-    const sousTitre = id === 'avant' ? '' : `<small class="dates-periode">${periode.dates}</small>`;
+    const entete = id === 'avant' ? periode.titre : `<a href="#philosophes/${id}">${periode.titre}</a>`;
+    const sousTitre = !periode.dates ? '' : `<small class="dates-periode">${periode.dates}</small>`;
     return `<section class="frise-periode ${id}"><div class="frise-entete">
       <h2>${entete}</h2>${sousTitre}</div>
       ${id === 'antiquite' ? cartesAntiques() : ''}
@@ -288,6 +224,7 @@ function frise() {
     <span class="anneau" aria-hidden="true"></span> Auteur lié à deux traditions
     <span class="fleche-courant" aria-hidden="true">↓</span> Continuité ou reprise d’un courant
     ${femmesUniquement ? '' : '<span class="fleche-courant" aria-hidden="true">↳</span> héritage <span class="trait-legende" aria-hidden="true">-</span> dialogue'}</div>
+    <p class="reperes-frise">Les dates sont indicatives. Les auteurs sont situés d’après leurs œuvres et leur contexte. Les noms de périodes viennent de l’histoire de la philosophie occidentale.</p>
     <section class="frise" aria-label="Philosophes par période et tradition">
       <div class="frise-commandes"><button id="femmes" type="button" class="filtre-femmes" aria-label="Femmes uniquement" title="Femmes uniquement" aria-pressed="${femmesUniquement}">&#9792;</button>
 </div>
@@ -373,8 +310,8 @@ function depot() {
     </section>`;
 }
 
-function rubrique(titre, contenu) {
-  return `<section class="rubrique"><h2>${titre}</h2>${contenu || aRediger}</section>`;
+function rubrique(titre, contenu, vide = aRediger) {
+  return `<section class="rubrique"><h2>${titre}</h2>${contenu || vide}</section>`;
 }
 
 function coursAntiques(id) {
@@ -475,7 +412,10 @@ function entrainementMarx() {
 }
 
 function fiche(p) {
-  const concepts = conceptsFiche(p).map(k => retour('lexique/' + k, proteger(termesLexique()[k] || k))).join(' ');
+  const termes = termesLexique();
+  const concepts = conceptsFiche(p)
+    .filter(k => Object.hasOwn(termes, k) && definitionLexique(k).trim())
+    .map(k => retour('lexique/' + k, proteger(termes[k]))).join(' ');
   const liens = relationsFiche(p.id).map(k => {
     const lien = retour(k, nom(parId[k]));
     const note = precisionsRelations.find(([ids]) => ids.includes(p.id) && ids.includes(k));
@@ -489,10 +429,10 @@ function fiche(p) {
     <div class="etiquettes">${badge(p.br, branches[p.br])} ${p.aussi ? badge(p.aussi, branches[p.aussi]) : ''} ${badge('', periodes[p.periode].titre)}</div>
     <h1>${nom(p)}</h1>${p.dates ? `<p class="dates">${p.dates}</p>` : ''}${p.id === 'marx' ? entrainementMarx() : ''}${editeurFiche(p)}
     <div class="colonnes"><div>${Object.entries(rubriquesFiche(p)).map(([t, contenu]) => rubrique(proteger(t), contenu)).join('')}</div>
-    <aside>${rubrique('Concepts du lexique', concepts)}${rubrique('Relations', liens ? '<ul class="liste-relations">' + liens + '</ul>' : '')}
+    <aside>${rubrique('Concepts du lexique', concepts, '')}${rubrique('Relations', liens ? '<ul class="liste-relations">' + liens + '</ul>' : '', '')}
     ${concours ? rubrique('Pour le CAPES', concours) : ''}${coursAntiques(p.id)}
     ${p.source ? rubrique('Repère bibliographique', `<a href="${p.source}" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy · Maïmonide et la pensée islamique</a>`) : ''}
-    ${p.sources ? rubrique('Sources', p.sources.map(([titre, url]) => `<a href="${url}" target="_blank" rel="noopener">${titre}</a>`).join(' · ')) : ''}
+    ${p.sources?.length ? rubrique('Sources', p.sources.map(([titre, url]) => `<a href="${url}" target="_blank" rel="noopener">${titre}</a>`).join(' · ')) : ''}
     ${extraitsFiche(p)}</aside></div>`;
 }
 

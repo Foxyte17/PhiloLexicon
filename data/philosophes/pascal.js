@@ -3,11 +3,40 @@ philosophes.push({
   "id": "pascal",
   "n": "Pascal",
   "nom": "Blaise Pascal",
-  "periode": "renaissance",
+  "periode": "modernite",
   "br": "occident",
   "s": 2,
   "dates": "1623 - 1662",
-  "concepts": [],
+  "concepts": ["divertissement","amour-propre","coeur-pascal","roseau-pensant","deux-infinis"],
   "ecole": "",
-  "ecoles": []
+  "ecoles": [],
+  "sources": [
+    ["BnF, repères chronologiques", "https://www.bnf.fr/sites/default/files/2019-02/dp_pascal.pdf#page=14"],
+    ["<em>Mémorial</em>", "https://fr.wikisource.org/wiki/Pensées_(Pascal,_éd._Brunschvicg)/Pensées/Mémorial"],
+    ["Florin Périer, lettre du 22 septembre 1648", "https://fr.wikisource.org/wiki/Œuvres_de_Blaise_Pascal/Lettre_de_Florin_Perier_à_Blaise_Pascal"],
+    ["<em>Pensées</em>, Lafuma 44", "https://www.penseesdepascal.fr/Vanite/Vanite31-moderne.php"],
+    ["<em>Pensées</em>, Lafuma 803, Brunschvicg 386", "https://www.penseesdepascal.fr/XXIX/XXIX3-moderne.php"],
+    ["<em>Pensées</em>, Lafuma 978, Brunschvicg 100", "https://www.penseesdepascal.fr/Hors/Hors2-moderne.php"],
+    ["<em>Pensées</em>, Lafuma 136", "https://www.penseesdepascal.fr/Divertissement/Divertissement4-moderne.php"],
+    ["Dossier de l’édition de Port-Royal", "https://www.penseesdepascal.fr/General/P-R.php"],
+    ["<em>Pensées</em>, Lafuma 199, sélection de Grenoble, p. 50 du PDF","https://philosophie-pedagogie.web.ac-grenoble.fr/sites/default/files/media-fichiers/2021-07/pascal_pensees_religion.pdf#page=50"],
+    ["Édition électronique, <em>Transition</em> 4","https://www.penseesdepascal.fr/Transition/Transition4-moderne.php"],
+    ["Lafuma 200, <em>Transition</em> 5","https://www.penseesdepascal.fr/Transition/Transition5-moderne.php"],
+    ["Suite, <em>Transition</em> 6","https://www.penseesdepascal.fr/Transition/Transition6-moderne.php"],
+    ["Lafuma 113, <em>Grandeur</em> 9","https://www.penseesdepascal.fr/Grandeur/Grandeur9-moderne.php"],
+    ["Lafuma 423, transcription de Fribourg, p. 73 du PDF","https://www.ub.uni-freiburg.de/fileadmin/ub/referate/04/pascal/pensees.pdf#page=73"],
+    ["« Le cœur », édition électronique, « Le cœur comme faculté des fins »","https://www.penseesdepascal.fr/General/Lecoeur.php"],
+    ["Lettre à M. et Mme Périer, 17 octobre 1651, sur les deux amours","https://fr.wikisource.org/wiki/%C5%92uvres_de_Blaise_Pascal/Lettre_de_Blaise_Pascal_%C3%A0_M._et_Mme_Perier_sur_la_mort_de_leur_p%C3%A8re/Lettre"],
+    ["Édition électronique, <em>Morale chrétienne</em> 22, éclaircissements sur les deux amours","https://www.penseesdepascal.fr/Morale/Morale22-approfondir.php"],
+    ["Lafuma 110, <em>Grandeur</em> 6","https://www.penseesdepascal.fr/Grandeur/Grandeur6-moderne.php"],
+    ["Lafuma 424, transcription de Fribourg, p. 73 du PDF","https://www.ub.uni-freiburg.de/fileadmin/ub/referate/04/pascal/pensees.pdf#page=73"],
+    ["Lafuma 418, <em>Infini rien</em>, sélection de Grenoble, p. 59–63 du PDF","https://philosophie-pedagogie.web.ac-grenoble.fr/sites/default/files/media-fichiers/2021-07/pascal_pensees_religion.pdf#page=61"],
+    ["Édition électronique","https://www.penseesdepascal.fr/II/II1-moderne.php"]
+  ],
+  "rubriques": {
+    "Repères biographiques": "<p>Pascal naît à Clermont en 1623. En 1648, Florin Périer réalise à sa demande l’expérience du puy de Dôme, qui compare la hauteur d’une colonne de mercure à différentes altitudes. Dans le <em>Mémorial</em>, Pascal consigne son expérience religieuse de la nuit du 23 novembre 1654. Il fait une retraite à Port-Royal en 1655. Proche de ce milieu, il intervient dans les controverses sur la grâce avec les <em>Provinciales</em>. À sa mort en 1662, il laisse les papiers d’un projet d’apologie chrétienne.</p>",
+    "Idées essentielles": "<p>Au puy de Dôme, le mercure descend à mesure que l’altitude augmente, tandis que le niveau du tube témoin, laissé en bas, reste stable.</p><p>La comparaison donne un appui expérimental à l’explication par le poids de l’air.</p><p>Dans le fragment sur l’imagination, Pascal montre comment les signes visibles d’une charge inspirent du respect avant tout examen des qualités de celui qui l’exerce.</p><p>Dans l’exemple de l’artisan qui rêve chaque nuit qu’il est roi, Pascal demande ce que la continuité d’une expérience change à la force avec laquelle elle nous affecte.</p><p>Nous refusons que les autres nous trompent sur eux-mêmes, mais l’amour-propre nous fait préférer qu’ils se trompent à notre avantage lorsqu’ils nous jugent.</p><p>Le divertissement détourne l’attention des inquiétudes que le repos laisse revenir.</p>",
+    "Œuvres majeures": "<p>Les <em>Expériences nouvelles touchant le vide</em> de 1647 et le <em>Récit de la grande expérience de l’équilibre des liqueurs</em> de 1648 exposent les recherches de Pascal sur le vide et le poids de l’air. Les dix-huit <em>Provinciales</em>, publiées entre 1656 et 1657, interviennent d’abord dans la dispute sur la grâce, puis critiquent certaines méthodes de raisonnement moral. L’édition de Port-Royal des <em>Pensées</em>, datée de 1670, présente des fragments du projet d’apologie resté inachevé.</p>",
+    "Que peut la pensée devant la fragilité humaine ?": "<h3 style=\"margin-top: 1em\">Pourquoi préférons-nous la chasse à la prise ?</h3><p>Si le chasseur voulait avant tout le lièvre, il devrait être aussi content qu’on le lui donne. Or c’est la poursuite qui le captive. La proie doit lui paraître désirable pour qu’il se lance dans une activité qui absorbe son attention. Il peut aimer la poursuite sans voir que celle-ci le délivre aussi de pensées pénibles.</p><p>Même comblé d’honneurs, le roi laissé à lui-même pense aux révoltes, à la maladie ou à la mort. L’agitation lui promet le repos, mais le repos rend de nouveau ces pensées présentes. Le rapprochement avec le fragment sur l’amour-propre éclaire deux manières de se détourner d’une vérité pénible. Le chasseur se donne une occupation qui l’empêche d’y penser. Celui qu’on flatte préfère le portrait avantageux que les autres lui renvoient.</p><h3 style=\"margin-top: 1em\">La disproportion et le roseau pensant</h3><p>Pascal invite le lecteur à regarder la Terre à l’échelle de l’univers, puis à imaginer des parties toujours plus petites dans le corps d’un ciron. Selon le terme de comparaison, le corps humain paraît presque imperceptible ou immense. L’homme est « un milieu entre rien et tout ». Il peut étudier les phénomènes à sa portée, tandis que les principes et la fin des choses échappent à sa connaissance.</p><p>Une goutte d’eau peut tuer le roseau pensant. L’homme garde pourtant un avantage sur ce qui le détruit, « puisqu’il sait qu’il meurt ». Dans un autre fragment, Pascal place sa dignité dans le « règlement de ma pensée ». Notre grandeur tient donc à la conscience de notre fragilité et à la manière dont nous exerçons notre jugement.</p><h3 style=\"margin-top: 1em\">Que connaît le cœur, et qu’aime-t-il ?</h3><p>Quand Pascal écrit « Le cœur a ses raisons que la raison ne connaît point », il examine l’orientation de notre amour. Le cœur aime naturellement Dieu, que Pascal appelle ici « l’être universel », et il s’aime aussi lui-même. Selon l’attachement qu’il cultive, il peut se fermer à l’un ou à l’autre. Aimer Dieu, dans ce fragment, engage la volonté et donne à la vie sa fin. Dans la perspective chrétienne de Pascal, l’amour de soi peut toutefois occuper toute la place et détourner l’homme de Dieu.</p><p>Dans le domaine de la connaissance, « Les principes se sentent, les propositions se concluent ». Le cœur saisit immédiatement des points de départ, comme les trois dimensions de l’espace, à partir desquels la raison démontre. Dans le domaine de la foi, la formule « Dieu sensible au cœur » renvoie à un don de Dieu. Ces passages éclairent trois usages du cœur chez Pascal, dans l’attachement, la connaissance des premiers principes et la foi.</p><h3 style=\"margin-top: 1em\">Pourquoi faut-il parier ?</h3><p>Dans <em>Infini rien</em>, l’interlocuteur voudrait suspendre son choix puisque la raison seule ne peut trancher la question de l’existence de Dieu. La réponse, « vous êtes embarqué », signifie que sa manière de vivre l’engage déjà. Dans les conditions du pari, risquer un bien fini pour la possibilité d’un bonheur infini devient un choix raisonnable. Le calcul porte sur la conduite à tenir dans cette incertitude.</p><p>L’interlocuteur reconnaît la force de l’argument et demeure incapable de croire. Pascal l’invite à adopter des pratiques susceptibles de diminuer les passions qui font obstacle à la foi. À la fin du fragment, l’auteur du discours rapporte qu’il a prié Dieu pour son interlocuteur.</p>"
+  }
 });

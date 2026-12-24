@@ -8,6 +8,7 @@ philosophes.push({
   "s": 2,
   "dates": "1505 - 1544",
   "concepts": [],
+  "ecole": "humanisme",
   "f": true,
   "sources": [
     ["Alderan · Margaret More, l’humanisme au féminin", "https://www.alderan-philo.org/activite/les-femmes-en-philosophie/"],

@@ -8,8 +8,10 @@ philosophes.push({
   "s": 2,
   "dates": "1759 - 1797",
   "concepts": [],
+  "ecole": "premieres-pensees-feministes",
   "f": true,
   "sources": [
+    ["Stanford Encyclopedia of Philosophy · Mary Wollstonecraft, <em>Défense des droits de la femme</em>, 1792","https://plato.stanford.edu/entries/wollstonecraft/"],
     ["Alderan · Mary Wollstonecraft, entre féminisme et radicalisme", "https://www.alderan-philo.org/activite/les-femmes-en-philosophie/"],
     ["Wikipédia · Mary Wollstonecraft", "https://fr.wikipedia.org/wiki/Mary_Wollstonecraft"]
   ],

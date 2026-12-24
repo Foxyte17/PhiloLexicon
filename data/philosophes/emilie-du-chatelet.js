@@ -8,8 +8,10 @@ philosophes.push({
   "s": 2,
   "dates": "1706 - 1749",
   "concepts": [],
+  "ecole": "lumieres",
   "f": true,
   "sources": [
+    ["Stanford Encyclopedia of Philosophy · Émilie du Châtelet","https://plato.stanford.edu/entries/emilie-du-chatelet/"],
     ["Alderan · Émilie du Châtelet et la physique newtonienne", "https://www.alderan-philo.org/activite/les-femmes-en-philosophie/"],
     ["Wikipédia · Émilie du Châtelet", "https://fr.wikipedia.org/wiki/%C3%89milie_du_Ch%C3%A2telet"]
   ],

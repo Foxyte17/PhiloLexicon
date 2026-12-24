@@ -6,7 +6,7 @@ philosophes.push({
   "periode": "contemporaine",
   "br": "occident",
   "s": 3,
-  "dates": "",
+  "dates": "1806–1873",
   "concepts": [],
   "ecole": "utilitarisme",
   "ecoles": ["liberalisme"]

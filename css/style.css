@@ -63,6 +63,43 @@ main{padding:clamp(2rem,4vw,4rem) 0 4rem;outline:none}
 .ecole{display:inline-grid;grid-template-columns:minmax(0,1fr);gap:.3rem;max-width:100%;border:1px dashed var(--bord);border-radius:.5rem;padding:.45rem .55rem .3rem}
 .ecole>.nom-ecole{font-size:.72rem;font-weight:700;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);overflow-wrap:anywhere}
 .ecole.imbriquee{padding:.3rem .4rem;gap:.2rem;border-style:solid;background:color-mix(in srgb,var(--couleur) 5%,transparent)}
+.reperes-frise{margin:0 0 .65rem;color:var(--muted);font-size:.8rem}
+/* Les teintes identifient les courants. Les traditions et les traits gardent leurs propres couleurs. */
+.ecole.humanisme,.courant-humanisme{--teinte-courant:light-dark(#913c3f,#f2a0a2)}
+.ecole.scepticisme,.courant-scepticisme{--teinte-courant:light-dark(#596274,#aeb9cd)}
+.ecole.port-royal,.courant-port-royal{--teinte-courant:light-dark(#6e376a,#e8b3db)}
+.ecole.empirisme,.courant-empirisme{--teinte-courant:light-dark(#00656d,#60dbe2)}
+.ecole.rationalisme,.courant-rationalisme{--teinte-courant:light-dark(#243ba5,#a4baff)}
+.ecole.cartesianisme,.courant-cartesianisme{--teinte-courant:light-dark(#354f92,#93bcff)}
+.ecole.debats-cartesiens,.courant-debats-cartesiens{--teinte-courant:light-dark(#434a90,#b8bfff)}
+.ecole.contractualisme,.courant-contractualisme{--teinte-courant:light-dark(#855013,#ffc28c)}
+.ecole.idealisme,.courant-idealisme{--teinte-courant:light-dark(#62438c,#cab0f8)}
+.ecole.idealisme-allemand,.courant-idealisme-allemand{--teinte-courant:light-dark(#643e72,#e2b9f4)}
+.ecole.idealisme-transcendantal,.courant-idealisme-transcendantal{--teinte-courant:light-dark(#56488c,#c3b9ff)}
+.ecole.lumieres,.courant-lumieres{--teinte-courant:light-dark(#4c6622,#b5d981)}
+.ecole.premieres-pensees-feministes,.courant-premieres-pensees-feministes{--teinte-courant:light-dark(#9c235f,#ff9cce)}
+.ecole.feminisme,.courant-feminisme{--teinte-courant:light-dark(#923956,#efb0c1)}
+.ecole.neoplatonisme,.courant-neoplatonisme{--teinte-courant:light-dark(#713f95,#d0a6f0)}
+.ecole.materialisme,.courant-materialisme{--teinte-courant:light-dark(#874528,#eda584)}
+.ecole.utilitarisme,.courant-utilitarisme{--teinte-courant:light-dark(#38632b,#a9db96)}
+.ecole.positivisme,.courant-positivisme{--teinte-courant:light-dark(#505b20,#cbd882)}
+.ecole.theologie-rationnelle,.courant-theologie-rationnelle{--teinte-courant:light-dark(#635d3d,#d6c18a)}
+.ecole.sensualisme,.courant-sensualisme{--teinte-courant:light-dark(#5c6319,#d7dd79)}
+.ecole.pessimisme,.courant-pessimisme{--teinte-courant:light-dark(#6a5660,#d9bfce)}
+.ecole.sources-existentialisme,.courant-sources-existentialisme{--teinte-courant:light-dark(#825069,#e2aac7)}
+.ecole.existentialisme,.courant-existentialisme{--teinte-courant:light-dark(#96381a,#f6aa8d)}
+.ecole.phenomenologie,.courant-phenomenologie{--teinte-courant:light-dark(#095b93,#78cfff)}
+.ecole.pragmatisme,.courant-pragmatisme{--teinte-courant:light-dark(#196747,#92e9b9)}
+.ecole.philosophie-analytique,.courant-philosophie-analytique{--teinte-courant:light-dark(#405c75,#a6cbeb)}
+.ecole.structuralisme,.courant-structuralisme{--teinte-courant:light-dark(#705826,#e4c185)}
+.ecole.sociologie,.courant-sociologie{--teinte-courant:light-dark(#376451,#84cead)}
+.ecole.vitalisme,.courant-vitalisme{--teinte-courant:light-dark(#2f672c,#a7d78d)}
+.ecole.hermeneutique,.courant-hermeneutique{--teinte-courant:light-dark(#45307b,#bda9ef)}
+.ecole.neoaristotelisme,.courant-neoaristotelisme{--teinte-courant:light-dark(#6e4a31,#ebc3a2)}
+.ecole.post-modernisme,.courant-post-modernisme{--teinte-courant:light-dark(#5c5670,#c1b6d6)}
+.frise .ecole:not(.imbriquee){border-color:var(--teinte-courant,var(--bord));background-color:color-mix(in srgb,var(--teinte-courant,transparent) 9%,transparent)}
+.frise .ecole:not(.imbriquee)>.nom-ecole,.frise .nom-ecole>span{color:var(--teinte-courant,var(--muted))}
+.frise .ecole:not(.imbriquee) .point{--couleur:var(--teinte-courant,var(--muted))}
 :root{--jaune-liberalisme:#f2c230;--texte-liberalisme:#735500;--rouge-socialisme:#e86b60;--texte-socialisme:#a2322a;--rouge-communisme:#b51f3e;--texte-communisme:#a31836}
 :root[data-theme=sombre]{--jaune-liberalisme:#f2cf54;--texte-liberalisme:#f2cf54;--rouge-socialisme:#ff9488;--texte-socialisme:#ff9488;--rouge-communisme:#ef5278;--texte-communisme:#ff7f9d}
 .frise .ecole.liberalisme{border-color:var(--jaune-liberalisme);border-style:solid;background:color-mix(in srgb,var(--jaune-liberalisme) 12%,var(--carte))}
@@ -96,7 +133,7 @@ main{padding:clamp(2rem,4vw,4rem) 0 4rem;outline:none}
 .trait-aristotelicien{stroke:var(--trait-aristotelicien)}
 .trait-avicennien{stroke:var(--arabe)}
 .trait-sceptique{stroke:var(--trait-sceptique)}
-.renaissance :is(.ecole.empirisme,.ecole.imbriquee):has([data-scepticisme-arrivee]),.renaissance .ecole.scepticisme:has([data-scepticisme-montaigne]){order:-1}
+.modernite :is(.ecole.empirisme,.ecole.imbriquee):has([data-scepticisme-arrivee]),.renaissance .ecole.scepticisme:has([data-scepticisme-montaigne]){order:-1}
 :root{--trait-sceptique:#596274}
 :root[data-theme=sombre]{--trait-sceptique:#aeb9cd}
 [data-trace="heritage-inde"]{stroke:var(--couleur)}

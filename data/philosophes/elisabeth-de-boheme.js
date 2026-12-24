@@ -8,6 +8,8 @@ philosophes.push({
   "s": 2,
   "dates": "1618 - 1680",
   "concepts": [],
+  "ecoles": ["debats-cartesiens"],
+  "ecole": "rationalisme",
   "f": true,
   "sources": [
     ["Alderan · Élisabeth de Bohême et la critique cartésienne", "https://www.alderan-philo.org/activite/les-femmes-en-philosophie/"],

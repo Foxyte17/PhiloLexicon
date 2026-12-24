@@ -7,5 +7,6 @@ philosophes.push({
   "br": "occident",
   "s": 3,
   "dates": "",
-  "concepts": []
+  "concepts": [],
+  "ecole": "sociologie"
 });

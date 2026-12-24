@@ -3,7 +3,7 @@ philosophes.push({
   "id": "comte",
   "n": "Comte",
   "nom": "Comte",
-  "periode": "contemporaine",
+  "periode": "modernite",
   "br": "occident",
   "s": 2,
   "dates": "",

@@ -3,9 +3,10 @@ philosophes.push({
   "id": "tocqueville",
   "n": "Tocqueville",
   "nom": "Tocqueville",
-  "periode": "contemporaine",
+  "periode": "modernite",
   "br": "occident",
   "s": 2,
   "dates": "",
-  "concepts": []
+  "concepts": [],
+  "ecole": "liberalisme"
 });

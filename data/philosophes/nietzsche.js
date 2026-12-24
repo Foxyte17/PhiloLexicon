@@ -8,6 +8,6 @@ philosophes.push({
   "s": 3,
   "dates": "",
   "concepts": [],
-  "ecole": "anarchisme",
+  "ecole": "",
   "ecoles": []
 });

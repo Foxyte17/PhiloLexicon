@@ -29,8 +29,8 @@ Le champ `concepts` crée automatiquement les liens vers le lexique. Lors de l�
 - Tiret court « - », jamais le tiret cadratin.
 - Apostrophe typographique ’, guillemets français « ».
 - Aucune citation, référence, œuvre, date ou attribution inventée. En cas de doute : demander, ou ne pas écrire.
-- Marqueur des rubriques non rédigées : `[À rédiger]` (géré automatiquement par `js/vues.js`).
-- Toute citation ou traduction de fragment est suivie de `(À vérifier)` tant que l’utilisateur ne l’a pas validée.
+- Dans les brouillons, signaler les rubriques de fond non rédigées par `[À rédiger]` et les citations ou traductions de fragments en attente par `(À vérifier)`.
+- Renseigner les rubriques Sources, Extraits, Concepts du lexique et Relations avec des références et des liens établis. Quand il n’y a aucun contenu, laisser la rubrique vide ou la masquer. Une fiche renvoie seulement aux entrées du lexique qui ont une définition.
 - Les dates sont conservées telles qu’elles figurent dans les données ; quand elles sont approximatives, elles sont introduites par « vers » (ex. : `vers 610 - vers 546 av. J.-C.`).
 - Mots grecs : toujours le **grec ancien** puis la **transcription en italique** (ex. : ἀρχή, *archè*).
 - L’équivalent latin est donné comme **traduction usuelle**, précédé de « lat. » (ex. : lat. *principium*). Il n’est jamais présenté comme un terme employé par l’auteur grec.
@@ -81,7 +81,9 @@ Préparer au maximum 20 termes. Donner pour chacun une définition de 2 à 3 phr
 
 ### Livraison et intégration
 
-Pendant la préparation du lot, livrer les brouillons dans le chat, à raison d’un bloc par philosophe, avec `Statut : à valider` et la liste des sources utilisées. Laisser les fichiers du projet en place pendant la rédaction. Après validation de l’utilisateur, intégrer les blocs approuvés un fichier à la fois, comme pour Platon.
+Pendant la préparation du lot, présenter les fiches relues avec le statut « À valider » et la liste des sources utilisées. Demander explicitement à l’utilisateur s’il autorise leur intégration et attendre sa réponse. Son accord sur les faits à retenir ou sur le début de la rédaction n’autorise pas l’intégration.
+
+Après autorisation explicite, intégrer les fiches approuvées une par une. Retirer les mentions `(À vérifier)` des passages approuvés. Retirer du lot d’intégration toute fiche ou tout passage que l’utilisateur refuse. Dans le texte intégré, conserver les incertitudes historiques étayées en les formulant directement, en précisant leur source.
 
 ## 5. Choix éditoriaux arrêtés
 

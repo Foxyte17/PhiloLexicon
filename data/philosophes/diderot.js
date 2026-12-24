@@ -8,6 +8,6 @@ philosophes.push({
   "s": 2,
   "dates": "",
   "concepts": [],
-  "ecole": "materialisme",
-  "ecoles": ["lumieres"]
+  "ecole": "lumieres",
+  "ecoles": ["materialisme"]
 });

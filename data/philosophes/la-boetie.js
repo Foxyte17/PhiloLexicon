@@ -8,6 +8,7 @@ philosophes.push({
   "s": 2,
   "dates": "1530-1563",
   "concepts": [],
+  "ecole": "humanisme",
   "sources": [
     ["Notice biographique · BnF, Étienne de La Boétie", "https://catalogue.bnf.fr/ark:/12148/cb119102416.public"],
     ["Texte · La Boétie, <em>Discours de la servitude volontaire</em>, éd. Bonnefon, 1892, p. 3 (ouverture)", "https://fr.wikisource.org/wiki/Page:La_Bo%C3%A9tie_-_%C5%92uvres_compl%C3%A8tes_Bonnefon_1892.djvu/88"],

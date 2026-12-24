@@ -3,7 +3,7 @@ philosophes.push({
   "id": "feuerbach",
   "n": "Feuerbach",
   "nom": "Feuerbach",
-  "periode": "contemporaine",
+  "periode": "modernite",
   "br": "occident",
   "s": 2,
   "dates": "",

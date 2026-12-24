@@ -9,5 +9,5 @@ philosophes.push({
   "dates": "",
   "concepts": [],
   "ecole": "rationalisme",
-  "ecoles": ["materialisme"]
+  "ecoles": []
 });
